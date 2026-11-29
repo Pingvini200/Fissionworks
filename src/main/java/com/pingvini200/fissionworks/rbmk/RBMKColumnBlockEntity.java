@@ -70,10 +70,10 @@ public abstract class RBMKColumnBlockEntity extends BlockEntity {
         // Conductive heat transfer with adjacent horizontal RBMK columns
         equalizeHeatWithNeighbors(level);
 
-        // Passive radiative / ambient air cooling
+        // Passive radiative / ambient air cooling (gentle so active water boilers are truly required!)
         if (this.temperature > AMBIENT_TEMP) {
             float diff = this.temperature - AMBIENT_TEMP;
-            this.temperature = Math.max(AMBIENT_TEMP, this.temperature - (diff * 0.0045f + 0.08f));
+            this.temperature = Math.max(AMBIENT_TEMP, this.temperature - (diff * 0.0012f + 0.015f));
         }
 
         // Check catastrophic meltdown

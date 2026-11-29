@@ -86,9 +86,9 @@ public final class MultiblockBlueprint {
         Map<BlockPos, Entry> map = new LinkedHashMap<>();
         String[][] layout = {
                 {"A", "R", "B", "R", "A"},
-                {"R", "F", "M", "F", "R"},
-                {"B", "M", "C", "M", "B"},
-                {"R", "F", "M", "F", "R"},
+                {"R", "M", "F", "M", "R"},
+                {"B", "F", "C", "F", "B"},
+                {"R", "M", "F", "M", "R"},
                 {"A", "R", "B", "R", "A"}
         };
         for (int rz = 0; rz < 5; rz++) {

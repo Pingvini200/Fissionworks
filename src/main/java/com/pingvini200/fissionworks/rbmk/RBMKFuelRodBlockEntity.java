@@ -146,8 +146,22 @@ public class RBMKFuelRodBlockEntity extends RBMKColumnBlockEntity implements Men
         float xenon = FuelRodItem.getXenon(stack);
 
         // Reactivity calculation: thermal neutrons are far more effective than fast neutrons!
-        float incomingEffective = this.lastThermalFlux * fuel.thermalSensitivity + this.lastFastFlux * 0.40f;
+        float incomingEffective = this.lastThermalFlux * fuel.thermalSensitivity + this.lastFastFlux * 0.45f;
         float baseFlux = fuel.selfFlux + incomingEffective;
+
+        // Nearby Boron Control Rod proximity dampening (within 1 block cardinally or diagonally)
+        // Ensures lowering rods / hitting AZ-5 actively suppresses local fission reactivity!
+        float maxAdjacentRod = 0.0f;
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (dx == 0 && dz == 0) continue;
+                if (level.getBlockEntity(worldPosition.offset(dx, 0, dz)) instanceof RBMKControlRodBlockEntity ctrl) {
+                    float weight = (dx == 0 || dz == 0) ? 1.0f : 0.7f;
+                    maxAdjacentRod = Math.max(maxAdjacentRod, ctrl.getInsertion() * weight);
+                }
+            }
+        }
+        float controlRodFactor = 1.0f - (maxAdjacentRod * 0.72f);
 
         // Positive void / high-temperature reactivity feedback for MOX / HEU / Pu-239
         float tempMultiplier = 1.0f;
@@ -157,7 +171,7 @@ public class RBMKFuelRodBlockEntity extends RBMKColumnBlockEntity implements Men
 
         // Xenon-135 neutron poisoning attenuates fission reactivity
         float xenonFactor = Math.max(0.15f, 1.0f - (xenon / 130.0f));
-        float reactivity = Math.min(180.0f, baseFlux * tempMultiplier * xenonFactor);
+        float reactivity = Math.min(220.0f, baseFlux * controlRodFactor * tempMultiplier * xenonFactor);
 
         // Update Xenon-135 (produced by fission, burned off by high neutron flux)
         float xeGen = (reactivity * 0.008f) * fuel.xenonRate;
@@ -167,13 +181,13 @@ public class RBMKFuelRodBlockEntity extends RBMKColumnBlockEntity implements Men
         FuelRodItem.setXenon(stack, xenon);
 
         // Emit fast neutrons in 4 cardinal directions
-        float emitted = (fuel.fluxYield * 0.15f) + (reactivity * 0.65f);
+        float emitted = ((fuel.fluxYield * 0.45f) + (reactivity * 0.95f)) * controlRodFactor;
         this.lastEmittedFlux = emitted;
-        emitNeutronRays(level, emitted * 0.25f);
+        emitNeutronRays(level, emitted * 0.30f);
 
         // Heat generation proportional to reactivity
         float heatMult = FissionworksConfig.RBMK_HEAT_MULTIPLIER.get().floatValue();
-        float heatGain = reactivity * fuel.heatPerFlux * 0.42f * heatMult;
+        float heatGain = reactivity * fuel.heatPerFlux * 0.95f * heatMult;
         addHeat(heatGain);
 
         // Deplete fuel rod proportionally to reactivity

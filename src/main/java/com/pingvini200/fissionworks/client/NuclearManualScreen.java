@@ -31,9 +31,9 @@ public class NuclearManualScreen extends Screen {
 
     private static final String[][] RBMK_SAMPLE = {
             {"A", "R", "B", "R", "A"},
-            {"R", "F", "M", "F", "R"},
-            {"B", "M", "C", "M", "B"},
-            {"R", "F", "M", "F", "R"},
+            {"R", "M", "F", "M", "R"},
+            {"B", "F", "C", "F", "B"},
+            {"R", "M", "F", "M", "R"},
             {"A", "R", "B", "R", "A"}
     };
 
