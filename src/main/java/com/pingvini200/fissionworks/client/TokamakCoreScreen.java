@@ -1,5 +1,7 @@
 package com.pingvini200.fissionworks.client;
 
+import com.pingvini200.fissionworks.client.hologram.HologramManager;
+import com.pingvini200.fissionworks.client.hologram.MultiblockBlueprint;
 import com.pingvini200.fissionworks.menu.TokamakCoreMenu;
 import com.pingvini200.fissionworks.network.ModNetworking;
 import net.minecraft.client.gui.GuiGraphics;
@@ -14,7 +16,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /**
  * Tokamak Fusion Reactor Control Screen:
  * Shows 5x5 Superconducting Magnet Ring status, Plasma Temperature (MK), Fuel A/B gauges,
- * FE output rate, and the Plasma Ignition / Shutdown button!
+ * FE output rate, 3D Hologram Guide toggle, and the Plasma Ignition / Shutdown button!
  */
 public class TokamakCoreScreen extends AbstractContainerScreen<TokamakCoreMenu> {
     public TokamakCoreScreen(TokamakCoreMenu menu, Inventory inv, Component title) {
@@ -26,9 +28,16 @@ public class TokamakCoreScreen extends AbstractContainerScreen<TokamakCoreMenu> 
     @Override
     protected void init() {
         super.init();
+        addRenderableWidget(Button.builder(Component.translatable("gui.fissionworks.hologram.button"),
+                        b -> {
+                            HologramManager.toggle(MultiblockBlueprint.TOKAMAK_5X5, menu.getCorePos());
+                            onClose();
+                        })
+                .bounds(leftPos + 112, topPos + 42, 58, 18).build());
+
         addRenderableWidget(Button.builder(Component.translatable("gui.fissionworks.tokamak.ignite"),
                         b -> PacketDistributor.sendToServer(new ModNetworking.RBMKConsoleActionPayload(menu.getCorePos(), 10)))
-                .bounds(leftPos + 102, topPos + 64, 66, 18).build());
+                .bounds(leftPos + 102, topPos + 64, 68, 18).build());
     }
 
     @Override

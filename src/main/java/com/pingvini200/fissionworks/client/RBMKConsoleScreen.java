@@ -1,5 +1,7 @@
 package com.pingvini200.fissionworks.client;
 
+import com.pingvini200.fissionworks.client.hologram.HologramManager;
+import com.pingvini200.fissionworks.client.hologram.MultiblockBlueprint;
 import com.pingvini200.fissionworks.menu.RBMKConsoleMenu;
 import com.pingvini200.fissionworks.network.ModNetworking;
 import com.pingvini200.fissionworks.rbmk.RBMKConsoleBlockEntity;
@@ -13,7 +15,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Interactive HBM-style RBMK Control Room Console:
- * 7x7 live heatmap grid + telemetry + batch control rod buttons + red AZ-5 SCRAM button!
+ * 7x7 live heatmap grid + telemetry + batch control rod buttons + 3D Hologram Guide + red AZ-5 SCRAM button!
  */
 public class RBMKConsoleScreen extends AbstractContainerScreen<RBMKConsoleMenu> {
     public RBMKConsoleScreen(RBMKConsoleMenu menu, Inventory inv, Component title) {
@@ -43,6 +45,14 @@ public class RBMKConsoleScreen extends AbstractContainerScreen<RBMKConsoleMenu> 
         addRenderableWidget(Button.builder(Component.translatable("gui.fissionworks.console.az5"),
                         b -> sendAction(0))
                 .bounds(rx, ry + 72, 86, 24).build());
+
+        // 3D Hologram Guide button neatly tucked under the 7x7 heatmap!
+        addRenderableWidget(Button.builder(Component.translatable("gui.fissionworks.console.hologram"),
+                        b -> {
+                            HologramManager.toggle(MultiblockBlueprint.RBMK_5X5, menu.getConsolePos().offset(0, 0, -3));
+                            onClose();
+                        })
+                .bounds(leftPos + 10, topPos + 166, 132, 18).build());
     }
 
     private void sendAction(int action) {

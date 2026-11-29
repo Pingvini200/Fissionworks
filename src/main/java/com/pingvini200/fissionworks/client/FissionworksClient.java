@@ -1,6 +1,10 @@
 package com.pingvini200.fissionworks.client;
 
 import com.pingvini200.fissionworks.Fissionworks;
+import com.pingvini200.fissionworks.client.hologram.HologramHudOverlay;
+import com.pingvini200.fissionworks.client.hologram.HologramManager;
+import com.pingvini200.fissionworks.client.hologram.HologramRenderer;
+import com.pingvini200.fissionworks.client.hologram.MultiblockBlueprint;
 import com.pingvini200.fissionworks.menu.*;
 import com.pingvini200.fissionworks.radiation.RadiationRegistry;
 import com.pingvini200.fissionworks.registry.ModFluids;
@@ -8,6 +12,7 @@ import com.pingvini200.fissionworks.registry.ModMenuTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
@@ -25,6 +30,7 @@ public final class FissionworksClient {
 
     static {
         NeoForge.EVENT_BUS.addListener(FissionworksClient::onItemTooltip);
+        NeoForge.EVENT_BUS.addListener(HologramRenderer::onRenderLevelStage);
     }
 
     @SubscribeEvent
@@ -52,11 +58,35 @@ public final class FissionworksClient {
         Minecraft.getInstance().setScreen(new NuclearManualScreen());
     }
 
+    public static void openManualScreen(int startPage) {
+        Minecraft.getInstance().setScreen(new NuclearManualScreen(startPage));
+    }
+
+    public static void toggleTokamakHologram(BlockPos corePos) {
+        HologramManager.toggle(MultiblockBlueprint.TOKAMAK_5X5, corePos);
+    }
+
+    public static void toggleRbmkHologram(BlockPos coreCenterPos) {
+        HologramManager.toggle(MultiblockBlueprint.RBMK_5X5, coreCenterPos);
+    }
+
+    public static boolean clearHologramIfActive() {
+        if (HologramManager.isActive()) {
+            HologramManager.clear(true);
+            return true;
+        }
+        return false;
+    }
+
     @SubscribeEvent
     public static void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
         event.registerAboveAll(
                 ResourceLocation.fromNamespaceAndPath(Fissionworks.MOD_ID, "radiation_hud"),
                 new RadiationHudOverlay()
+        );
+        event.registerAboveAll(
+                ResourceLocation.fromNamespaceAndPath(Fissionworks.MOD_ID, "hologram_hud"),
+                new HologramHudOverlay()
         );
     }
 
