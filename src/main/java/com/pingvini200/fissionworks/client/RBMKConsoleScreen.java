@@ -5,6 +5,8 @@ import com.pingvini200.fissionworks.client.hologram.MultiblockBlueprint;
 import com.pingvini200.fissionworks.menu.RBMKConsoleMenu;
 import com.pingvini200.fissionworks.network.ModNetworking;
 import com.pingvini200.fissionworks.rbmk.RBMKConsoleBlockEntity;
+import com.pingvini200.fissionworks.registry.ModBlocks;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -13,6 +15,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+import java.util.List;
+
 /**
  * Interactive HBM-style RBMK Control Room Console:
  * 7x7 live heatmap grid + telemetry + batch control rod buttons + 3D Hologram Guide + red AZ-5 SCRAM button!
@@ -20,31 +24,32 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public class RBMKConsoleScreen extends AbstractContainerScreen<RBMKConsoleMenu> {
     public RBMKConsoleScreen(RBMKConsoleMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
-        this.imageWidth = 248;
+        this.imageWidth = 274;
         this.imageHeight = 192;
     }
 
     @Override
     protected void init() {
         super.init();
-        int rx = leftPos + 152;
+        int rx = leftPos + 154;
         int ry = topPos + 76;
+        int rw = 110;
 
         addRenderableWidget(Button.builder(Component.translatable("gui.fissionworks.console.withdraw"),
                         b -> sendAction(1))
-                .bounds(rx, ry, 86, 18).build());
+                .bounds(rx, ry, rw, 18).build());
 
         addRenderableWidget(Button.builder(Component.translatable("gui.fissionworks.console.insert"),
                         b -> sendAction(2))
-                .bounds(rx, ry + 22, 86, 18).build());
+                .bounds(rx, ry + 22, rw, 18).build());
 
         addRenderableWidget(Button.builder(Component.translatable("gui.fissionworks.console.full_open"),
                         b -> sendAction(3))
-                .bounds(rx, ry + 44, 86, 18).build());
+                .bounds(rx, ry + 44, rw, 18).build());
 
         addRenderableWidget(Button.builder(Component.translatable("gui.fissionworks.console.az5"),
                         b -> sendAction(0))
-                .bounds(rx, ry + 72, 86, 24).build());
+                .bounds(rx, ry + 72, rw, 24).build());
 
         // 3D Hologram Guide button neatly tucked under the 7x7 heatmap!
         addRenderableWidget(Button.builder(Component.translatable("gui.fissionworks.console.hologram"),
@@ -101,9 +106,9 @@ public class RBMKConsoleScreen extends AbstractContainerScreen<RBMKConsoleMenu> 
         }
 
         // Right-hand telemetry box
-        int tx = leftPos + 150;
+        int tx = leftPos + 154;
         int ty = topPos + 26;
-        gg.fill(tx, ty, leftPos + imageWidth - 8, ty + 46, 0xFF1E293B);
+        gg.fill(tx, ty, leftPos + imageWidth - 10, ty + 46, 0xFF1E293B);
         int maxT = data.get(98);
         float flux = data.get(99) / 10.0f;
         int rods = data.get(100);
@@ -116,7 +121,7 @@ public class RBMKConsoleScreen extends AbstractContainerScreen<RBMKConsoleMenu> 
         gg.drawString(this.font, "FUEL: " + fuels, tx + 4, ty + 34, 0xFF4ADE80, false);
 
         // Red highlight behind AZ-5 button
-        gg.fill(leftPos + 150, topPos + 146, leftPos + 240, topPos + 174, 0xFF991B1B);
+        gg.fill(leftPos + 152, topPos + 146, leftPos + 266, topPos + 174, 0xFF991B1B);
     }
 
     private int cellColor(int type, int temp) {
@@ -144,5 +149,38 @@ public class RBMKConsoleScreen extends AbstractContainerScreen<RBMKConsoleMenu> 
     public void render(GuiGraphics gg, int mouseX, int mouseY, float partialTick) {
         super.render(gg, mouseX, mouseY, partialTick);
         renderTooltip(gg, mouseX, mouseY);
+
+        // Live cell hover tooltip on the 7x7 RBMK heatmap
+        int gridX = leftPos + 10;
+        int gridY = topPos + 28;
+        int cellSize = 18;
+        var data = menu.getData();
+        for (int i = 0; i < RBMKConsoleBlockEntity.CELLS; i++) {
+            int col = i % RBMKConsoleBlockEntity.GRID_SIZE;
+            int row = i / RBMKConsoleBlockEntity.GRID_SIZE;
+            int cx = gridX + col * (cellSize + 1);
+            int cy = gridY + row * (cellSize + 1);
+            if (mouseX >= cx && mouseX < cx + cellSize && mouseY >= cy && mouseY < cy + cellSize) {
+                int type = data.get(i);
+                if (type > 0) {
+                    int temp = data.get(RBMKConsoleBlockEntity.CELLS + i);
+                    Component name = switch (type) {
+                        case 1 -> ModBlocks.RBMK_FUEL_ROD.get().getName();
+                        case 2 -> ModBlocks.RBMK_MODERATOR.get().getName();
+                        case 3 -> ModBlocks.RBMK_CONTROL_ROD.get().getName();
+                        case 4 -> ModBlocks.RBMK_REFLECTOR.get().getName();
+                        case 5 -> ModBlocks.RBMK_BOILER.get().getName();
+                        default -> ModBlocks.RBMK_ABSORBER.get().getName();
+                    };
+                    ChatFormatting tFmt = temp > 1100 ? ChatFormatting.RED
+                            : (temp > 600 ? ChatFormatting.GOLD : ChatFormatting.AQUA);
+                    gg.renderComponentTooltip(this.font, List.of(
+                            name.copy().withStyle(ChatFormatting.WHITE),
+                            Component.literal("TEMP: " + temp + "°C").withStyle(tFmt)
+                    ), mouseX, mouseY);
+                }
+                break;
+            }
+        }
     }
 }

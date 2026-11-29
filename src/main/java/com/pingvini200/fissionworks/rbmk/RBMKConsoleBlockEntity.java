@@ -90,18 +90,24 @@ public class RBMKConsoleBlockEntity extends BlockEntity implements MenuProvider 
     public BlockPos resolveAnchor() {
         if (coreAnchor != null) return coreAnchor;
         if (level == null) return null;
-        // Auto-discover nearest RBMK column within 8 blocks horizontally
-        for (int r = 1; r <= 8; r++) {
-            for (int dx = -r; dx <= r; dx++) {
-                for (int dz = -r; dz <= r; dz++) {
-                    BlockPos p = worldPosition.offset(dx, 0, dz);
-                    if (level.getBlockEntity(p) instanceof RBMKColumnBlockEntity) {
-                        return p;
-                    }
+        // Auto-discover all nearby RBMK columns within 8 blocks and center the 7x7 heatmap on their bounding box!
+        int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE;
+        int minZ = Integer.MAX_VALUE, maxZ = Integer.MIN_VALUE;
+        boolean found = false;
+        for (int dx = -8; dx <= 8; dx++) {
+            for (int dz = -8; dz <= 8; dz++) {
+                BlockPos p = worldPosition.offset(dx, 0, dz);
+                if (level.getBlockEntity(p) instanceof RBMKColumnBlockEntity) {
+                    if (dx < minX) minX = dx;
+                    if (dx > maxX) maxX = dx;
+                    if (dz < minZ) minZ = dz;
+                    if (dz > maxZ) maxZ = dz;
+                    found = true;
                 }
             }
         }
-        return null;
+        if (!found) return null;
+        return worldPosition.offset((minX + maxX) / 2, 0, (minZ + maxZ) / 2);
     }
 
     @Nullable
