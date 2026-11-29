@@ -69,5 +69,9 @@ public final class ModBlockEntities {
                     BlockEntityType.Builder.of(ShieldedStorageBlockEntity::new,
                             ModBlocks.WASTE_CASK.get(), ModBlocks.LEAD_CRATE.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TokamakCoreBlockEntity>> TOKAMAK_CORE =
+            BLOCK_ENTITIES.register("tokamak_core", () ->
+                    BlockEntityType.Builder.of(TokamakCoreBlockEntity::new, ModBlocks.TOKAMAK_CORE.get()).build(null));
+
     private ModBlockEntities() {}
 }

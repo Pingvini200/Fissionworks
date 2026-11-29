@@ -97,8 +97,8 @@ Compiled `.jar` output will be generated in `build/libs/`.
 
 - [x] Repository setup, architecture & CI workflow
 - [x] **v0.1.0:** Core ores/isotopes, modular RBMK reactor + AZ-5 Console, UF6/Centrifuge/PUREX fuel cycle, Steam Turbine & Cooling Tower, Chunk/Item Radiation + Geiger/Hazmat, EN + RU localization
-- [ ] **v0.2.0:** JEI / EMI custom recipe categories, Patchouli/GuideME engineering manual, advanced RBMK meltdowns & custom 3D models
-- [ ] **v0.3.0:** Tokamak Fusion Reactor (D-T / He-3) & dedicated GregTech CEu multiblock hatches
+- [x] **v0.2.0:** Native JEI integration (4 custom categories), interactive 5-chapter EN/RU Nuclear Engineer's Handbook, 3D RBMK/machine models with glowing Cherenkov cores & moving control rod pistons, RBMK Lithium-6 Tritium breeding & 5×5 **Tokamak Fusion Reactor** (D-T & aneutronic D-He3 plasma)
+- [ ] **v0.3.0:** Dedicated GregTech CEu multiblock hatches, high-tier particle accelerators & custom sound effects
 
 ---
 

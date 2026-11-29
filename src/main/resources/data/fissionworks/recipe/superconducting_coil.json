@@ -1,0 +1,27 @@
+{
+    "key":  {
+                "C":  {
+                          "item":  "minecraft:copper_block"
+                      },
+                "R":  {
+                          "item":  "minecraft:redstone_block"
+                      },
+                "B":  {
+                          "item":  "fissionworks:beryllium_ingot"
+                      },
+                "Z":  {
+                          "item":  "fissionworks:zircaloy_plate"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "ZCZ",
+                    "BRB",
+                    "ZCZ"
+                ],
+    "result":  {
+                   "id":  "fissionworks:superconducting_coil",
+                   "count":  2
+               },
+    "type":  "minecraft:crafting_shaped"
+}

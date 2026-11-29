@@ -33,6 +33,9 @@
                    "fissionworks:fuel_assembler",
                    "fissionworks:steam_turbine",
                    "fissionworks:cooling_tower",
-                   "fissionworks:decontaminator"
+                   "fissionworks:decontaminator",
+                   "fissionworks:fusion_casing",
+                   "fissionworks:fusion_magnet",
+                   "fissionworks:tokamak_core"
                ]
 }

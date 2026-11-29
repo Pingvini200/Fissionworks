@@ -6,6 +6,7 @@ import com.pingvini200.fissionworks.radiation.RadiationRegistry;
 import com.pingvini200.fissionworks.registry.ModFluids;
 import com.pingvini200.fissionworks.registry.ModMenuTypes;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -44,6 +45,11 @@ public final class FissionworksClient {
         event.register(ModMenuTypes.STEAM_TURBINE.get(),
                 (MenuScreens.ScreenConstructor<SteamTurbineMenu, NuclearMachineScreen<SteamTurbineMenu>>)
                         (m, inv, t) -> new NuclearMachineScreen<>(m, inv, t, NuclearMachineScreen.Mode.STEAM_TURBINE));
+        event.register(ModMenuTypes.TOKAMAK_CORE.get(), TokamakCoreScreen::new);
+    }
+
+    public static void openManualScreen() {
+        Minecraft.getInstance().setScreen(new NuclearManualScreen());
     }
 
     @SubscribeEvent
@@ -62,6 +68,10 @@ public final class FissionworksClient {
         event.registerFluidType(tintedFluid(ModFluids.WATER_STILL, ModFluids.WATER_FLOW, 0xCCBAE6FD), ModFluids.SUPERHEATED_STEAM_TYPE.get());
         event.registerFluidType(tintedFluid(ModFluids.WATER_STILL, ModFluids.WATER_FLOW, 0xAA94A3B8), ModFluids.EXHAUST_STEAM_TYPE.get());
         event.registerFluidType(tintedFluid(ModFluids.LAVA_STILL, ModFluids.LAVA_FLOW, 0xFFFF6B00), ModFluids.CORIUM_TYPE.get());
+        event.registerFluidType(tintedFluid(ModFluids.WATER_STILL, ModFluids.WATER_FLOW, 0xCC38BDF8), ModFluids.DEUTERIUM_TYPE.get());
+        event.registerFluidType(tintedFluid(ModFluids.WATER_STILL, ModFluids.WATER_FLOW, 0xCC4ADE80), ModFluids.TRITIUM_TYPE.get());
+        event.registerFluidType(tintedFluid(ModFluids.WATER_STILL, ModFluids.WATER_FLOW, 0xCCC084FC), ModFluids.HELIUM_3_TYPE.get());
+        event.registerFluidType(tintedFluid(ModFluids.LAVA_STILL, ModFluids.LAVA_FLOW, 0xFFE879F9), ModFluids.PLASMA_TYPE.get());
     }
 
     private static IClientFluidTypeExtensions tintedFluid(ResourceLocation still, ResourceLocation flow, int tint) {

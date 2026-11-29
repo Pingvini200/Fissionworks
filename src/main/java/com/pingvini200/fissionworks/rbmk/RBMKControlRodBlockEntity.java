@@ -64,6 +64,13 @@ public class RBMKControlRodBlockEntity extends RBMKColumnBlockEntity {
         } else {
             insertion = targetInsertion;
         }
+
+        // Sync physical 3D rod visual state (0 = raised, 1 = mid, 2 = inserted)
+        int visLevel = insertion >= 0.75f ? 2 : (insertion <= 0.25f ? 0 : 1);
+        BlockState st = getBlockState();
+        if (st.hasProperty(RBMKControlRodBlock.LEVEL) && st.getValue(RBMKControlRodBlock.LEVEL) != visLevel) {
+            level.setBlock(worldPosition, st.setValue(RBMKControlRodBlock.LEVEL, visLevel), 3);
+        }
     }
 
     @Override

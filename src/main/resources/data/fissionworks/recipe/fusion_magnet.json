@@ -1,0 +1,24 @@
+{
+    "key":  {
+                "C":  {
+                          "item":  "fissionworks:fusion_casing"
+                      },
+                "S":  {
+                          "item":  "fissionworks:superconducting_coil"
+                      },
+                "F":  {
+                          "item":  "fissionworks:beryllium_ingot"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "CSC",
+                    "SFS",
+                    "CSC"
+                ],
+    "result":  {
+                   "id":  "fissionworks:fusion_magnet",
+                   "count":  2
+               },
+    "type":  "minecraft:crafting_shaped"
+}

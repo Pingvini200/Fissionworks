@@ -111,14 +111,38 @@ public class RBMKFuelRodBlockEntity extends RBMKColumnBlockEntity implements Men
     @Override
     protected void tickColumn(ServerLevel level) {
         ItemStack stack = inventory.getStackInSlot(0);
-        if (!(stack.getItem() instanceof FuelRodItem rodItem)) {
+        boolean hasRod = stack.getItem() instanceof FuelRodItem;
+        BlockState curState = getBlockState();
+        if (curState.hasProperty(RBMKFuelRodBlock.ACTIVE) && curState.getValue(RBMKFuelRodBlock.ACTIVE) != hasRod) {
+            level.setBlock(worldPosition, curState.setValue(RBMKFuelRodBlock.ACTIVE, hasRod), 3);
+        }
+
+        if (!hasRod) {
             this.lastEmittedFlux = 0.0f;
             this.xenonLevel = Math.max(0.0f, this.xenonLevel - 0.05f);
             return;
         }
 
+        FuelRodItem rodItem = (FuelRodItem) stack.getItem();
         FuelType fuel = rodItem.getFuelType();
         float depletion = FuelRodItem.getDepletion(stack);
+
+        // Non-fissile Lithium-6 Target Rod: absorbs incoming RBMK neutron flux to breed a Tritium Capsule!
+        if (fuel == FuelType.LITHIUM_TARGET) {
+            float absorbed = this.lastThermalFlux * fuel.thermalSensitivity + this.lastFastFlux * 0.5f;
+            this.lastEmittedFlux = 0.0f;
+            if (absorbed > 0.1f) {
+                addHeat(absorbed * fuel.heatPerFlux);
+                float next = depletion + (absorbed * 0.25f) / fuel.lifetimeTicks;
+                if (next >= 1.0f) {
+                    inventory.setStackInSlot(0, new ItemStack(fuel.getSpentItem()));
+                } else {
+                    FuelRodItem.setDepletion(stack, next);
+                }
+            }
+            return;
+        }
+
         float xenon = FuelRodItem.getXenon(stack);
 
         // Reactivity calculation: thermal neutrons are far more effective than fast neutrons!

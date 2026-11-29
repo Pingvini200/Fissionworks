@@ -130,6 +130,9 @@ public class GasCentrifugeBlockEntity extends BlockEntity implements MenuProvide
         if (in.is(ModItems.RAW_THORIUM.get())) {
             return canOutput(1, new ItemStack(ModItems.THORIUM_232_DUST.get(), 2));
         }
+        if (in.is(ModItems.TRITIUM_CAPSULE.get()) && in.getCount() >= 2) {
+            return canOutput(1, new ItemStack(ModItems.HELIUM_3_CAPSULE.get(), 1));
+        }
         if (uf6Tank.getFluidAmount() >= 1000) {
             return canOutput(1, new ItemStack(ModItems.LEU_235_PELLET.get(), 1))
                     && canOutput(2, new ItemStack(ModItems.URANIUM_238_DUST.get(), 2));
@@ -150,6 +153,9 @@ public class GasCentrifugeBlockEntity extends BlockEntity implements MenuProvide
         } else if (in.is(ModItems.RAW_THORIUM.get())) {
             in.shrink(1);
             insertOutput(1, new ItemStack(ModItems.THORIUM_232_DUST.get(), 2));
+        } else if (in.is(ModItems.TRITIUM_CAPSULE.get()) && in.getCount() >= 2) {
+            in.shrink(2);
+            insertOutput(1, new ItemStack(ModItems.HELIUM_3_CAPSULE.get(), 1));
         } else if (uf6Tank.getFluidAmount() >= 1000) {
             uf6Tank.drain(1000, IFluidHandler.FluidAction.EXECUTE);
             insertOutput(1, new ItemStack(ModItems.LEU_235_PELLET.get(), 1));

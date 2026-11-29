@@ -24,6 +24,8 @@ public final class ModMenuTypes {
             MENUS.register("fuel_assembler", () -> IMenuTypeExtension.create(FuelAssemblerMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<SteamTurbineMenu>> STEAM_TURBINE =
             MENUS.register("steam_turbine", () -> IMenuTypeExtension.create(SteamTurbineMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<TokamakCoreMenu>> TOKAMAK_CORE =
+            MENUS.register("tokamak_core", () -> IMenuTypeExtension.create(TokamakCoreMenu::new));
 
     private ModMenuTypes() {}
 }

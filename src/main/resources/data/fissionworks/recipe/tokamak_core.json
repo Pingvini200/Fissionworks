@@ -1,0 +1,27 @@
+{
+    "key":  {
+                "C":  {
+                          "item":  "fissionworks:rbmk_console"
+                      },
+                "S":  {
+                          "item":  "fissionworks:superconducting_coil"
+                      },
+                "P":  {
+                          "item":  "fissionworks:plutonium_239_dust"
+                      },
+                "M":  {
+                          "item":  "fissionworks:fusion_magnet"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "MSM",
+                    "PCP",
+                    "MSM"
+                ],
+    "result":  {
+                   "id":  "fissionworks:tokamak_core",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

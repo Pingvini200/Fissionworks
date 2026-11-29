@@ -7,12 +7,24 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class RBMKControlRodBlock extends RBMKColumnBlock {
+    /** Visual rod position: 0 = raised/withdrawn, 1 = mid, 2 = fully inserted (SCRAM). */
+    public static final IntegerProperty LEVEL = IntegerProperty.create("level", 0, 2);
+
     public RBMKControlRodBlock(Properties properties) {
         super(properties, RBMKControlRodBlockEntity::new, ModBlockEntities.RBMK_CONTROL_ROD, "tooltip.fissionworks.rbmk_control_rod");
+        registerDefaultState(stateDefinition.any().setValue(LEVEL, 1));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(LEVEL);
     }
 
     @Override

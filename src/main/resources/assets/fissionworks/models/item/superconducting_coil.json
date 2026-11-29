@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "fissionworks:item/superconducting_coil"
+                 },
+    "parent":  "minecraft:item/generated"
+}

@@ -89,7 +89,7 @@ public final class ModBlocks {
 
     // === MODULAR RBMK REACTOR COLUMNS ===
     public static final DeferredBlock<RBMKFuelRodBlock> RBMK_FUEL_ROD = registerBlock("rbmk_fuel_rod",
-            () -> new RBMKFuelRodBlock(metalProps(6.5f).lightLevel(s -> 4)));
+            () -> new RBMKFuelRodBlock(metalProps(6.5f).lightLevel(s -> s.getValue(RBMKFuelRodBlock.ACTIVE) ? 11 : 0)));
     public static final DeferredBlock<RBMKColumnBlock> RBMK_MODERATOR = registerBlock("rbmk_moderator",
             () -> new RBMKColumnBlock(metalProps(5.5f), RBMKModeratorBlockEntity::new, ModBlockEntities.RBMK_MODERATOR, "tooltip.fissionworks.rbmk_moderator"));
     public static final DeferredBlock<RBMKControlRodBlock> RBMK_CONTROL_ROD = registerBlock("rbmk_control_rod",
@@ -138,6 +138,18 @@ public final class ModBlocks {
             () -> new ShieldedStorageBlock(metalProps(7.0f).explosionResistance(40.0f), "tooltip.fissionworks.waste_cask"));
     public static final DeferredBlock<ShieldedStorageBlock> LEAD_CRATE = registerBlock("lead_crate",
             () -> new ShieldedStorageBlock(metalProps(6.0f).explosionResistance(30.0f), "tooltip.fissionworks.lead_crate"));
+
+    // === TIER 2 ENDGAME: TOKAMAK FUSION REACTOR ===
+    public static final DeferredBlock<Block> FUSION_CASING = registerBlock("fusion_casing",
+            () -> new Block(metalProps(9.0f).explosionResistance(50.0f)));
+    public static final DeferredBlock<Block> FUSION_MAGNET = registerBlock("fusion_magnet",
+            () -> new Block(metalProps(9.5f).explosionResistance(55.0f).lightLevel(s -> 5)));
+    public static final DeferredBlock<NuclearMachineBlock<TokamakCoreBlockEntity>> TOKAMAK_CORE =
+            registerBlock("tokamak_core", () -> new NuclearMachineBlock<>(
+                    metalProps(10.0f).explosionResistance(60.0f).lightLevel(s -> 10),
+                    TokamakCoreBlockEntity::new, ModBlockEntities.TOKAMAK_CORE,
+                    (sl, be) -> be.tickServer(sl), TokamakCoreBlockEntity::getItems,
+                    "tooltip.fissionworks.tokamak_core"));
 
     private ModBlocks() {}
 }

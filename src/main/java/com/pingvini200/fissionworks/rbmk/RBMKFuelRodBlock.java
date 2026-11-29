@@ -2,18 +2,42 @@ package com.pingvini200.fissionworks.rbmk;
 
 import com.pingvini200.fissionworks.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class RBMKFuelRodBlock extends RBMKColumnBlock {
+    public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
+
     public RBMKFuelRodBlock(Properties properties) {
         super(properties, RBMKFuelRodBlockEntity::new, ModBlockEntities.RBMK_FUEL_ROD, "tooltip.fissionworks.rbmk_fuel_rod");
+        registerDefaultState(stateDefinition.any().setValue(ACTIVE, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(ACTIVE);
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (state.getValue(ACTIVE) && random.nextFloat() < 0.28f) {
+            level.addParticle(ParticleTypes.ELECTRIC_SPARK,
+                    pos.getX() + 0.35 + random.nextDouble() * 0.3,
+                    pos.getY() + 1.05,
+                    pos.getZ() + 0.35 + random.nextDouble() * 0.3,
+                    0.0, 0.03, 0.0);
+        }
     }
 
     @Override

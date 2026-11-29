@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "fissionworks:item/tritium_bucket"
+                 },
+    "parent":  "minecraft:item/generated"
+}

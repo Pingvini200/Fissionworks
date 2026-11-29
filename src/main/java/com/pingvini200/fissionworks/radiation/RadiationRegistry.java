@@ -53,6 +53,8 @@ public final class RadiationRegistry {
 
         // Fluids & Corium
         register(ModItems.UF6_GAS_BUCKET.get(), 2.5f);
+        register(ModItems.TRITIUM_CAPSULE.get(), 1.2f);
+        register(ModItems.TRITIUM_BUCKET.get(), 1.5f);
         register(ModItems.MOLTEN_CORIUM_BUCKET.get(), 65.0f);
         register(ModBlocks.CORIUM_BLOCK.get().asItem(), 55.0f);
         register(ModBlocks.DEPLETED_URANIUM_BLOCK.get().asItem(), 1.2f);

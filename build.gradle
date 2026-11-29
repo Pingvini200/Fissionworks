@@ -55,9 +55,14 @@ sourceSets.main.resources {
 
 repositories {
     mavenCentral()
+    maven {
+        name = "Jared's Maven (JEI)"
+        url = "https://maven.blamejared.com/"
+    }
 }
 
 dependencies {
+    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:19.44.0.413"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

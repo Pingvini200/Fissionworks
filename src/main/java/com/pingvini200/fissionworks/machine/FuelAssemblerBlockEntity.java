@@ -91,6 +91,7 @@ public class FuelAssemblerBlockEntity extends BlockEntity implements MenuProvide
         if (pellets.is(ModItems.MOX_PELLET.get()))     return new ItemStack(ModItems.FUEL_ROD_MOX.get());
         if (pellets.is(ModItems.TH_232_PELLET.get()))  return new ItemStack(ModItems.FUEL_ROD_TH_232.get());
         if (pellets.is(ModItems.PU_239_PELLET.get()))  return new ItemStack(ModItems.FUEL_ROD_PU_239.get());
+        if (pellets.is(ModItems.LITHIUM_DUST.get()))   return new ItemStack(ModItems.TARGET_ROD_LITHIUM.get());
         return ItemStack.EMPTY;
     }
 

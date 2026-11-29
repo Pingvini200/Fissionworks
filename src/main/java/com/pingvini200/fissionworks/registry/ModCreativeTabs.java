@@ -17,6 +17,8 @@ public final class ModCreativeTabs {
                     .title(Component.translatable("itemGroup.fissionworks"))
                     .icon(() -> new ItemStack(ModBlocks.RBMK_FUEL_ROD.get()))
                     .displayItems((params, output) -> {
+                        output.accept(ModItems.NUCLEAR_MANUAL.get());
+
                         // RBMK Reactor Columns & Console
                         output.accept(ModBlocks.RBMK_FUEL_ROD.get());
                         output.accept(ModBlocks.RBMK_MODERATOR.get());
@@ -124,6 +126,21 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.SUPERHEATED_STEAM_BUCKET.get());
                         output.accept(ModItems.EXHAUST_STEAM_BUCKET.get());
                         output.accept(ModItems.MOLTEN_CORIUM_BUCKET.get());
+
+                        // Tier 2 Endgame: Tokamak Fusion
+                        output.accept(ModBlocks.TOKAMAK_CORE.get());
+                        output.accept(ModBlocks.FUSION_MAGNET.get());
+                        output.accept(ModBlocks.FUSION_CASING.get());
+                        output.accept(ModItems.SUPERCONDUCTING_COIL.get());
+                        output.accept(ModItems.LITHIUM_DUST.get());
+                        output.accept(ModItems.TARGET_ROD_LITHIUM.get());
+                        output.accept(ModItems.DEUTERIUM_CAPSULE.get());
+                        output.accept(ModItems.TRITIUM_CAPSULE.get());
+                        output.accept(ModItems.HELIUM_3_CAPSULE.get());
+                        output.accept(ModItems.DEUTERIUM_BUCKET.get());
+                        output.accept(ModItems.TRITIUM_BUCKET.get());
+                        output.accept(ModItems.HELIUM_3_BUCKET.get());
+                        output.accept(ModItems.FUSION_PLASMA_BUCKET.get());
                     })
                     .build());
 

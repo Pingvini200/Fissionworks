@@ -93,5 +93,13 @@ public class Fissionworks {
         // Decontaminator: Energy
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModBlockEntities.DECONTAMINATOR.get(),
                 (be, side) -> be.getEnergy());
+
+        // Tokamak Fusion Core: Item + Fluid (#c:deuterium/#c:tritium/#c:helium_3 + Superheated Steam out) + Energy
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.TOKAMAK_CORE.get(),
+                (be, side) -> be.getItems());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.TOKAMAK_CORE.get(),
+                (be, side) -> be.getFluidHandler());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModBlockEntities.TOKAMAK_CORE.get(),
+                (be, side) -> be.getEnergy());
     }
 }

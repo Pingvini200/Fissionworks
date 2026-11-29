@@ -172,6 +172,12 @@ public class ChemicalConverterBlockEntity extends BlockEntity implements MenuPro
                     && inputFluid.getFluidAmount() >= 500
                     && outputFluid.fill(new FluidStack(ModFluids.UF6_SOURCE.get(), 1000), IFluidHandler.FluidAction.SIMULATE) == 1000;
         }
+        // Heavy Water Deuterium Extraction: Beryllium Ingot + Water -> Deuterium Capsule
+        if (in.is(ModItems.BERYLLIUM_INGOT.get())) {
+            return inputFluid.getFluid().getFluid().isSame(Fluids.WATER)
+                    && inputFluid.getFluidAmount() >= 1000
+                    && canOutput(2, new ItemStack(ModItems.DEUTERIUM_CAPSULE.get(), 2));
+        }
         // PUREX Spent Fuel Reprocessing
         ItemStack[] purex = getPurexOutputs(in);
         if (purex != null) {
@@ -193,6 +199,10 @@ public class ChemicalConverterBlockEntity extends BlockEntity implements MenuPro
             in.shrink(1);
             inputFluid.drain(500, IFluidHandler.FluidAction.EXECUTE);
             outputFluid.fill(new FluidStack(ModFluids.UF6_SOURCE.get(), 1000), IFluidHandler.FluidAction.EXECUTE);
+        } else if (in.is(ModItems.BERYLLIUM_INGOT.get())) {
+            in.shrink(1);
+            inputFluid.drain(1000, IFluidHandler.FluidAction.EXECUTE);
+            insertOutput(2, new ItemStack(ModItems.DEUTERIUM_CAPSULE.get(), 2));
         } else {
             ItemStack[] purex = getPurexOutputs(in);
             if (purex != null) {

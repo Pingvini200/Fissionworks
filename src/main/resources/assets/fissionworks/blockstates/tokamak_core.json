@@ -1,0 +1,19 @@
+{
+    "variants":  {
+                     "facing=north":  {
+                                          "model":  "fissionworks:block/tokamak_core"
+                                      },
+                     "facing=south":  {
+                                          "model":  "fissionworks:block/tokamak_core",
+                                          "y":  180
+                                      },
+                     "facing=east":  {
+                                         "model":  "fissionworks:block/tokamak_core",
+                                         "y":  90
+                                     },
+                     "facing=west":  {
+                                         "model":  "fissionworks:block/tokamak_core",
+                                         "y":  270
+                                     }
+                 }
+}

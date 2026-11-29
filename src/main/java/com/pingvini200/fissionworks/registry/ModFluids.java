@@ -102,5 +102,57 @@ public final class ModFluids {
                 .bucket(ModItems.MOLTEN_CORIUM_BUCKET);
     }
 
+    // 7. Deuterium Gas (#c:deuterium — GTCEu Fusion compatible!)
+    public static final DeferredHolder<FluidType, FluidType> DEUTERIUM_TYPE = FLUID_TYPES.register("deuterium",
+            () -> new FluidType(FluidType.Properties.create().density(-600).viscosity(200).temperature(300)));
+    public static final Supplier<FlowingFluid> DEUTERIUM_SOURCE = FLUIDS.register("deuterium",
+            () -> new BaseFlowingFluid.Source(deuteriumProps()));
+    public static final Supplier<FlowingFluid> DEUTERIUM_FLOWING = FLUIDS.register("flowing_deuterium",
+            () -> new BaseFlowingFluid.Flowing(deuteriumProps()));
+
+    private static BaseFlowingFluid.Properties deuteriumProps() {
+        return new BaseFlowingFluid.Properties(DEUTERIUM_TYPE, DEUTERIUM_SOURCE, DEUTERIUM_FLOWING)
+                .bucket(ModItems.DEUTERIUM_BUCKET);
+    }
+
+    // 8. Tritium Gas (#c:tritium — bred from Lithium Target Rods in RBMK!)
+    public static final DeferredHolder<FluidType, FluidType> TRITIUM_TYPE = FLUID_TYPES.register("tritium",
+            () -> new FluidType(FluidType.Properties.create().density(-580).viscosity(200).temperature(300).lightLevel(4)));
+    public static final Supplier<FlowingFluid> TRITIUM_SOURCE = FLUIDS.register("tritium",
+            () -> new BaseFlowingFluid.Source(tritiumProps()));
+    public static final Supplier<FlowingFluid> TRITIUM_FLOWING = FLUIDS.register("flowing_tritium",
+            () -> new BaseFlowingFluid.Flowing(tritiumProps()));
+
+    private static BaseFlowingFluid.Properties tritiumProps() {
+        return new BaseFlowingFluid.Properties(TRITIUM_TYPE, TRITIUM_SOURCE, TRITIUM_FLOWING)
+                .bucket(ModItems.TRITIUM_BUCKET);
+    }
+
+    // 9. Helium-3 Gas (#c:helium_3 — aneutronic endgame Tokamak fuel!)
+    public static final DeferredHolder<FluidType, FluidType> HELIUM_3_TYPE = FLUID_TYPES.register("helium_3",
+            () -> new FluidType(FluidType.Properties.create().density(-700).viscosity(180).temperature(300).lightLevel(3)));
+    public static final Supplier<FlowingFluid> HELIUM_3_SOURCE = FLUIDS.register("helium_3",
+            () -> new BaseFlowingFluid.Source(helium3Props()));
+    public static final Supplier<FlowingFluid> HELIUM_3_FLOWING = FLUIDS.register("flowing_helium_3",
+            () -> new BaseFlowingFluid.Flowing(helium3Props()));
+
+    private static BaseFlowingFluid.Properties helium3Props() {
+        return new BaseFlowingFluid.Properties(HELIUM_3_TYPE, HELIUM_3_SOURCE, HELIUM_3_FLOWING)
+                .bucket(ModItems.HELIUM_3_BUCKET);
+    }
+
+    // 10. Fusion Plasma (150 MK star-core plasma)
+    public static final DeferredHolder<FluidType, FluidType> PLASMA_TYPE = FLUID_TYPES.register("fusion_plasma",
+            () -> new FluidType(FluidType.Properties.create().density(-1000).viscosity(100).temperature(15000).lightLevel(15)));
+    public static final Supplier<FlowingFluid> PLASMA_SOURCE = FLUIDS.register("fusion_plasma",
+            () -> new BaseFlowingFluid.Source(plasmaProps()));
+    public static final Supplier<FlowingFluid> PLASMA_FLOWING = FLUIDS.register("flowing_fusion_plasma",
+            () -> new BaseFlowingFluid.Flowing(plasmaProps()));
+
+    private static BaseFlowingFluid.Properties plasmaProps() {
+        return new BaseFlowingFluid.Properties(PLASMA_TYPE, PLASMA_SOURCE, PLASMA_FLOWING)
+                .bucket(ModItems.FUSION_PLASMA_BUCKET);
+    }
+
     private ModFluids() {}
 }

@@ -1,7 +1,10 @@
 {
     "variants":  {
-                     "":  {
-                              "model":  "fissionworks:block/rbmk_fuel_rod"
-                          }
+                     "active=false":  {
+                                          "model":  "fissionworks:block/rbmk_fuel_rod"
+                                      },
+                     "active=true":  {
+                                         "model":  "fissionworks:block/rbmk_fuel_rod_active"
+                                     }
                  }
 }

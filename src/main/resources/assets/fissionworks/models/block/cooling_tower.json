@@ -1,6 +1,106 @@
 {
+    "parent":  "minecraft:block/block",
+    "elements":  [
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#rim"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#rim"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#rim"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#wall"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#rim"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#rim"
+                                                }
+                                   },
+                         "from":  [
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                         "to":  [
+                                    16,
+                                    5,
+                                    16
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#wall"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#wall"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#wall"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#wall"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#wall"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#wall"
+                                                }
+                                   },
+                         "from":  [
+                                      1,
+                                      5,
+                                      1
+                                  ],
+                         "to":  [
+                                    15,
+                                    11,
+                                    15
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#rim"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#rim"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#rim"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#wall"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#rim"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#wall"
+                                                }
+                                   },
+                         "from":  [
+                                      2,
+                                      11,
+                                      2
+                                  ],
+                         "to":  [
+                                    14,
+                                    16,
+                                    14
+                                ]
+                     }
+                 ],
     "textures":  {
-                     "all":  "fissionworks:block/cooling_tower"
-                 },
-    "parent":  "minecraft:block/cube_all"
+                     "wall":  "fissionworks:block/cooling_tower",
+                     "rim":  "fissionworks:block/radiation_shield_concrete",
+                     "particle":  "fissionworks:block/cooling_tower"
+                 }
 }

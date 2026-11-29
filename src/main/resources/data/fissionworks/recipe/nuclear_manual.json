@@ -1,0 +1,19 @@
+{
+    "ingredients":  [
+                        {
+                            "item":  "minecraft:book"
+                        },
+                        {
+                            "tag":  "c:ingots/lead"
+                        },
+                        {
+                            "item":  "fissionworks:fluorite_gem"
+                        }
+                    ],
+    "category":  "misc",
+    "result":  {
+                   "id":  "fissionworks:nuclear_manual",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shapeless"
+}

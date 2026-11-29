@@ -1,6 +1,106 @@
 {
+    "parent":  "minecraft:block/block",
+    "elements":  [
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#rim"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#rim"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#rim"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#rim"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#rim"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#rim"
+                                                }
+                                   },
+                         "from":  [
+                                      1,
+                                      0,
+                                      1
+                                  ],
+                         "to":  [
+                                    15,
+                                    2,
+                                    15
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#cask"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#cask"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#cask"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#cask"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#cask"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#rim"
+                                                }
+                                   },
+                         "from":  [
+                                      2,
+                                      2,
+                                      2
+                                  ],
+                         "to":  [
+                                    14,
+                                    14,
+                                    14
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#rim"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#rim"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#rim"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#cask"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#rim"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#rim"
+                                                }
+                                   },
+                         "from":  [
+                                      1,
+                                      14,
+                                      1
+                                  ],
+                         "to":  [
+                                    15,
+                                    16,
+                                    15
+                                ]
+                     }
+                 ],
     "textures":  {
-                     "all":  "fissionworks:block/waste_cask"
-                 },
-    "parent":  "minecraft:block/cube_all"
+                     "cask":  "fissionworks:block/waste_cask",
+                     "rim":  "fissionworks:block/lead_block",
+                     "particle":  "fissionworks:block/waste_cask"
+                 }
 }

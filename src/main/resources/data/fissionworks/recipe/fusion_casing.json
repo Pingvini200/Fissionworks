@@ -1,0 +1,24 @@
+{
+    "key":  {
+                "C":  {
+                          "item":  "fissionworks:radiation_shield_concrete"
+                      },
+                "L":  {
+                          "item":  "fissionworks:lead_plate"
+                      },
+                "Z":  {
+                          "item":  "fissionworks:zircaloy_plate"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "ZCZ",
+                    "LCL",
+                    "ZCZ"
+                ],
+    "result":  {
+                   "id":  "fissionworks:fusion_casing",
+                   "count":  4
+               },
+    "type":  "minecraft:crafting_shaped"
+}

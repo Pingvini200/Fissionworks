@@ -66,6 +66,8 @@ public final class ModItems {
             () -> new FuelRodItem(FuelType.TH_232, new Item.Properties()));
     public static final DeferredItem<FuelRodItem> FUEL_ROD_PU_239 = ITEMS.register("fuel_rod_pu_239",
             () -> new FuelRodItem(FuelType.PU_239, new Item.Properties()));
+    public static final DeferredItem<FuelRodItem> TARGET_ROD_LITHIUM = ITEMS.register("target_rod_lithium",
+            () -> new FuelRodItem(FuelType.LITHIUM_TARGET, new Item.Properties()));
 
     // === SPENT FUEL RODS (FOR PUREX REPROCESSING) ===
     public static final DeferredItem<Item> SPENT_FUEL_ROD_LEU = ITEMS.register("spent_fuel_rod_leu", () -> new Item(new Item.Properties().stacksTo(1)));
@@ -119,6 +121,24 @@ public final class ModItems {
             () -> new BucketItem(ModFluids.EXHAUST_STEAM_SOURCE.get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
     public static final DeferredItem<BucketItem> MOLTEN_CORIUM_BUCKET = ITEMS.register("molten_corium_bucket",
             () -> new BucketItem(ModFluids.CORIUM_SOURCE.get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+
+    // === TOKAMAK FUSION & HANDBOOK (v0.2.0) ===
+    public static final DeferredItem<Item> LITHIUM_DUST = simple("lithium_dust");
+    public static final DeferredItem<Item> SUPERCONDUCTING_COIL = simple("superconducting_coil");
+    public static final DeferredItem<Item> DEUTERIUM_CAPSULE = simple("deuterium_capsule");
+    public static final DeferredItem<Item> TRITIUM_CAPSULE = simple("tritium_capsule");
+    public static final DeferredItem<Item> HELIUM_3_CAPSULE = simple("helium_3_capsule");
+    public static final DeferredItem<NuclearManualItem> NUCLEAR_MANUAL = ITEMS.register("nuclear_manual",
+            () -> new NuclearManualItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<BucketItem> DEUTERIUM_BUCKET = ITEMS.register("deuterium_bucket",
+            () -> new BucketItem(ModFluids.DEUTERIUM_SOURCE.get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+    public static final DeferredItem<BucketItem> TRITIUM_BUCKET = ITEMS.register("tritium_bucket",
+            () -> new BucketItem(ModFluids.TRITIUM_SOURCE.get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+    public static final DeferredItem<BucketItem> HELIUM_3_BUCKET = ITEMS.register("helium_3_bucket",
+            () -> new BucketItem(ModFluids.HELIUM_3_SOURCE.get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+    public static final DeferredItem<BucketItem> FUSION_PLASMA_BUCKET = ITEMS.register("fusion_plasma_bucket",
+            () -> new BucketItem(ModFluids.PLASMA_SOURCE.get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
 
     private ModItems() {}
 }

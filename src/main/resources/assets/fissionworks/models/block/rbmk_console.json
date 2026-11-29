@@ -1,6 +1,107 @@
 {
+    "parent":  "minecraft:block/block",
+    "elements":  [
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#base"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#base"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#base"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#panel"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#base"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#base"
+                                                }
+                                   },
+                         "from":  [
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                         "to":  [
+                                    16,
+                                    10,
+                                    16
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#panel"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#panel"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#panel"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#panel"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#panel"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#base"
+                                                }
+                                   },
+                         "from":  [
+                                      1,
+                                      10,
+                                      2
+                                  ],
+                         "to":  [
+                                    15,
+                                    15,
+                                    14
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#az5"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#az5"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#az5"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#az5"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#az5"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#az5"
+                                                }
+                                   },
+                         "from":  [
+                                      11,
+                                      15,
+                                      4
+                                  ],
+                         "to":  [
+                                    14,
+                                    17,
+                                    7
+                                ]
+                     }
+                 ],
     "textures":  {
-                     "all":  "fissionworks:block/rbmk_console"
-                 },
-    "parent":  "minecraft:block/cube_all"
+                     "az5":  "fissionworks:block/az5_red",
+                     "panel":  "fissionworks:block/rbmk_console",
+                     "particle":  "fissionworks:block/rbmk_console",
+                     "base":  "fissionworks:block/rbmk_side"
+                 }
 }

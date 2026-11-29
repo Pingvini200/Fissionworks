@@ -48,6 +48,8 @@ public final class ModNetworking {
                     case 2 -> console.adjustAllControlRods(0.10f);  // insert 10% (less power)
                     case 3 -> console.setAllControlRods(0.0f);      // full withdraw (0%)
                 }
+            } else if (be instanceof com.pingvini200.fissionworks.machine.TokamakCoreBlockEntity tokamak && payload.action() == 10) {
+                tokamak.toggleIgnition();
             }
         });
     }

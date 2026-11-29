@@ -1,0 +1,19 @@
+{
+    "ingredients":  [
+                        {
+                            "item":  "fissionworks:boron_ingot"
+                        },
+                        {
+                            "item":  "minecraft:quartz"
+                        },
+                        {
+                            "item":  "minecraft:redstone"
+                        }
+                    ],
+    "category":  "misc",
+    "result":  {
+                   "id":  "fissionworks:lithium_dust",
+                   "count":  4
+               },
+    "type":  "minecraft:crafting_shapeless"
+}

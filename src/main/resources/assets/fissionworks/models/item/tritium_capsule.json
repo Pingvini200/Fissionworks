@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "fissionworks:item/tritium_capsule"
+                 },
+    "parent":  "minecraft:item/generated"
+}
