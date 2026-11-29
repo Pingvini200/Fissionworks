@@ -1,0 +1,56 @@
+name: Bug Report
+description: Report a crash, physics bug, or compatibility issue in Fissionworks
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue in **Fissionworks**! Please fill out the details below so we can reproduce and fix it quickly.
+  - type: input
+    id: mod_version
+    attributes:
+      label: Fissionworks Version
+      placeholder: "e.g. 0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: neoforge_version
+    attributes:
+      label: Minecraft & NeoForge Version
+      placeholder: "e.g. MC 1.21.1 / NeoForge 21.1.215"
+    validations:
+      required: true
+  - type: dropdown
+    id: gtceu
+    attributes:
+      label: Is GregTech CEu Modern installed?
+      options:
+        - "No (Standalone)"
+        - "Yes (with GregTech CEu Modern)"
+        - "Yes (inside GregTech: Stellar Horizons modpack)"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Place RBMK Fuel Rod column next to...
+        2. Insert LEU-235 fuel rod...
+        3. Observe crash / unexpected behavior...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Crash Report / latest.log
+      description: Paste relevant log lines or a link (mclo.gs / Pastebin).
+      render: text

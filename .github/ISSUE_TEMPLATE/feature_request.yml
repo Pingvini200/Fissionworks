@@ -1,0 +1,25 @@
+name: Feature Request
+description: Suggest a new reactor mechanic, fuel cycle step, machine, or GTCEu integration
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: System Category
+      options:
+        - "RBMK Reactor & Physics"
+        - "Nuclear Fuel Cycle & Isotopes"
+        - "Steam Turbines & Cooling"
+        - "Radiation & Safety Gear"
+        - "GregTech CEu Integration"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Feature Description
+      description: Describe the mechanic, realism/balance motivation, and how it fits HBM + GTNH nuclear gameplay.
+    validations:
+      required: true
