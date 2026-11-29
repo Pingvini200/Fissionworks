@@ -14,7 +14,7 @@
 [![License: LGPL v2.1](https://img.shields.io/badge/License-LGPL_2.1-blue?style=for-the-badge)](LICENSE)
 [![Build](https://github.com/Pingvini200/Fissionworks/actions/workflows/build.yml/badge.svg)](https://github.com/Pingvini200/Fissionworks/actions/workflows/build.yml)
 
-[English](#-overview) • [Русский](#-о-моде-ru) • [RBMK Physics](#-rbmk-modular-reactor) • [Fuel Cycle](#-nuclear-fuel-cycle) • [Radiation](#-radiation--safety) • [Build](#-building-from-source)
+[Overview](#-overview) • [RBMK Physics](#-rbmk-modular-reactor) • [Fuel Cycle](#-nuclear-fuel-cycle) • [Radiation](#-radiation--safety) • [Build](#-building-from-source) • [Roadmap](#-roadmap)
 
 </div>
 
@@ -24,21 +24,12 @@
 
 **Fissionworks** brings industrial-grade nuclear physics to **Minecraft 1.21.1 (NeoForge)** — combining the tactile, dangerous reactor engineering of **HBM's Nuclear Tech Mod** with the authentic chemical & isotopic fuel-processing depth of **GregTech: New Horizons**.
 
-- **Standalone & Hybrid:** 100% playable on its own (Forge Energy, Steam loop, ores, machines), while natively integrating with **GregTech CEu Modern** via unified `#c:*` material/fluid/steam tags (`#c:steam`, `#c:ingots/*`, `#c:dusts/*`) and power conversion compatibility.
-- **No Magic Boxes:** Reactors are open, modular RBMK grids where column layout, graphite moderation, neutron reflection, control rod insertion, xenon poisoning, and cooling margins directly govern output — and meltdown risk.
-- **Bilingual Out of the Box:** Full **English (`en_us`)** and **Russian (`ru_ru`)** localization.
-
----
-
-## 🇷🇺 О моде (RU)
-
-**Fissionworks** — это хардкорный ядерно-инженерный мод для **Minecraft 1.21.1 (NeoForge)** в духе **HBM's Nuclear Tech Mod** и **GregTech: New Horizons**, сосредоточенный исключительно на ядерных технологиях:
-
-- **Модульный РБМК-реактор:** свободная геометрия активной зоны из колонн (топливные каналы, графитовые замедлители, стержни управления, отражатели, паровые бойлеры, борные поглотители), перенос нейтронного потока, ксеноновое отравление, пульт управления с красной кнопкой **АЗ-5 (SCRAM)** и риск расплавления с образованием **кориума**.
-- **Полный топливный цикл:** добыча уранинита, тория, флюорита и циркона → жёлтый кек → `UF6` → каскады газовых центрифуг (`LEU-235`, `MEU-235`, `HEU-235`, `DU-238`) → сборка ТВЭЛов (`LEU`, `MEU`, `HEU`, `MOX`, `Th-232/U-233`, `Pu-239`) → **PUREX-переработка ОЯТ** и хранение отходов в свинцовых контейнерах.
-- **Замкнутый паровой контур:** пар высокого давления и перегретый пар → промышленная паровая турбина → градирня для конденсации отработанного пара обратно в воду.
-- **Радиация чанков и предметов:** индивидуальный фон `RAD/s` у изотопов и ОЯТ, постоянная радиация чанков, счётчик Гейгера, костюмы химзащиты (обычный и тяжёлый свинцовый), Антирад, йодид калия и деконтаминатор.
-- **Гибридная совместимость с GregTech CEu Modern:** мод полностью автономен, но использует общие `#c:` теги материалов и пара (`#c:steam`), идеально вписываясь в сборки на базе GTCEu (включая *GregTech: Stellar Horizons*).
+- **Modular RBMK Reactors:** Build custom open-grid cores from Fuel Rod channels, Graphite Moderators, Control Rods, Neutron Reflectors, Steam Boilers, and Boron Absorbers — complete with directional neutron flux, Xe-135 xenon poisoning, an interactive Control Console with **AZ-5 (SCRAM)**, and catastrophic meltdowns producing glowing **Corium**.
+- **Complete Nuclear Fuel Cycle:** Mine Uraninite, Thorium, Fluorite, and Zircon → convert Yellowcake to `UF6` → enrich through cascading Gas Centrifuges (`LEU-235`, `MEU-235`, `HEU-235`, `DU-238`) → assemble fuel rods (`LEU`, `MEU`, `HEU`, `MOX`, `Th-232/U-233 Breeder`, `Pu-239`) → reprocess spent fuel via **PUREX** and store high-level waste in lead-lined casks.
+- **Closed-Loop Steam Power:** High-Pressure & Superheated Steam (`#c:steam`) drives Industrial Steam Turbines for Forge Energy (FE) and exhausts into Hyperbolic Cooling Towers to reclaim distilled water.
+- **Chunk & Item Radiation:** Per-item `RAD/s` radioactivity, persistent chunk contamination, Geiger Counter audio/diagnostics, standard & heavy lead-lined Hazmat Suits, RadAway, Iodine Pills, and Decontaminators.
+- **Standalone & Hybrid GregTech CEu Compat:** 100% playable standalone, while natively integrating with **GregTech CEu Modern** via unified `#c:*` material/fluid/steam tags (`#c:steam`, `#c:ingots/*`, `#c:dusts/*`) and power conversion compatibility.
+- **Full Localization:** Ships with complete **English (`en_us`)** and **Russian (`ru_ru`)** translations.
 
 ---
 
