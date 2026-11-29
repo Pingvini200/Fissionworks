@@ -36,33 +36,65 @@
                      {
                          "faces":  {
                                        "north":  {
-                                                     "texture":  "#top"
+                                                     "texture":  "#side"
                                                  },
                                        "west":  {
-                                                    "texture":  "#top"
+                                                    "texture":  "#side"
                                                 },
                                        "south":  {
-                                                     "texture":  "#top"
+                                                     "texture":  "#side"
                                                  },
                                        "up":  {
                                                   "texture":  "#top"
                                               },
                                        "east":  {
-                                                    "texture":  "#top"
+                                                    "texture":  "#side"
                                                 },
                                        "down":  {
                                                     "texture":  "#side"
                                                 }
                                    },
                          "from":  [
-                                      2,
+                                      0.5,
                                       14,
-                                      2
+                                      0.5
                                   ],
                          "to":  [
-                                    14,
-                                    16,
-                                    14
+                                    15.5,
+                                    15.5,
+                                    15.5
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#side"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#side"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#side"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#top"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#side"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#side"
+                                                }
+                                   },
+                         "from":  [
+                                      4,
+                                      15.5,
+                                      4
+                                  ],
+                         "to":  [
+                                    12,
+                                    16.5,
+                                    12
                                 ]
                      },
                      {
@@ -87,14 +119,14 @@
                                                 }
                                    },
                          "from":  [
-                                      5,
-                                      15,
-                                      5
+                                      5.5,
+                                      16.5,
+                                      5.5
                                   ],
                          "to":  [
-                                    11,
-                                    17,
-                                    11
+                                    10.5,
+                                    17.4,
+                                    10.5
                                 ]
                      }
                  ],

@@ -13,7 +13,7 @@
                                                      "texture":  "#base"
                                                  },
                                        "up":  {
-                                                  "texture":  "#panel"
+                                                  "texture":  "#deck"
                                               },
                                        "east":  {
                                                     "texture":  "#base"
@@ -29,40 +29,104 @@
                                   ],
                          "to":  [
                                     16,
-                                    10,
+                                    9,
                                     16
                                 ]
                      },
                      {
                          "faces":  {
                                        "north":  {
-                                                     "texture":  "#panel"
+                                                     "texture":  "#base"
                                                  },
                                        "west":  {
-                                                    "texture":  "#panel"
+                                                    "texture":  "#base"
                                                 },
                                        "south":  {
-                                                     "texture":  "#panel"
+                                                     "texture":  "#base"
                                                  },
                                        "up":  {
-                                                  "texture":  "#panel"
+                                                  "texture":  "#deck"
                                               },
                                        "east":  {
-                                                    "texture":  "#panel"
+                                                    "texture":  "#base"
                                                 },
                                        "down":  {
                                                     "texture":  "#base"
                                                 }
                                    },
                          "from":  [
-                                      1,
-                                      10,
-                                      2
+                                      0.5,
+                                      9,
+                                      0.5
                                   ],
                          "to":  [
-                                    15,
-                                    15,
-                                    14
+                                    15.5,
+                                    11,
+                                    9
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#crt"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#base"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#base"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#base"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#base"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#base"
+                                                }
+                                   },
+                         "from":  [
+                                      0.5,
+                                      9,
+                                      8.5
+                                  ],
+                         "to":  [
+                                    15.5,
+                                    16,
+                                    15.5
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#guard"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#guard"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#guard"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#guard"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#guard"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#base"
+                                                }
+                                   },
+                         "from":  [
+                                      10.5,
+                                      11,
+                                      2.5
+                                  ],
+                         "to":  [
+                                    14.5,
+                                    12,
+                                    6.5
                                 ]
                      },
                      {
@@ -87,21 +151,23 @@
                                                 }
                                    },
                          "from":  [
-                                      11,
-                                      15,
-                                      4
+                                      11.2,
+                                      12,
+                                      3.2
                                   ],
                          "to":  [
-                                    14,
-                                    17,
-                                    7
+                                    13.8,
+                                    13.6,
+                                    5.8
                                 ]
                      }
                  ],
     "textures":  {
-                     "az5":  "fissionworks:block/az5_red",
-                     "panel":  "fissionworks:block/rbmk_console",
+                     "base":  "fissionworks:block/rbmk_side",
+                     "deck":  "fissionworks:block/rbmk_console",
                      "particle":  "fissionworks:block/rbmk_console",
-                     "base":  "fissionworks:block/rbmk_side"
+                     "az5":  "fissionworks:block/az5_red",
+                     "crt":  "fissionworks:block/rbmk_console_screen",
+                     "guard":  "fissionworks:block/rbmk_control_piston"
                  }
 }

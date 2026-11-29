@@ -89,53 +89,53 @@ public final class ModBlocks {
 
     // === MODULAR RBMK REACTOR COLUMNS ===
     public static final DeferredBlock<RBMKFuelRodBlock> RBMK_FUEL_ROD = registerBlock("rbmk_fuel_rod",
-            () -> new RBMKFuelRodBlock(metalProps(6.5f).lightLevel(s -> s.getValue(RBMKFuelRodBlock.ACTIVE) ? 11 : 0)));
+            () -> new RBMKFuelRodBlock(metalProps(6.5f).noOcclusion().lightLevel(s -> s.getValue(RBMKFuelRodBlock.ACTIVE) ? 12 : 0)));
     public static final DeferredBlock<RBMKColumnBlock> RBMK_MODERATOR = registerBlock("rbmk_moderator",
-            () -> new RBMKColumnBlock(metalProps(5.5f), RBMKModeratorBlockEntity::new, ModBlockEntities.RBMK_MODERATOR, "tooltip.fissionworks.rbmk_moderator"));
+            () -> new RBMKColumnBlock(metalProps(5.5f).noOcclusion(), RBMKModeratorBlockEntity::new, ModBlockEntities.RBMK_MODERATOR, "tooltip.fissionworks.rbmk_moderator"));
     public static final DeferredBlock<RBMKControlRodBlock> RBMK_CONTROL_ROD = registerBlock("rbmk_control_rod",
-            () -> new RBMKControlRodBlock(metalProps(6.5f)));
+            () -> new RBMKControlRodBlock(metalProps(6.5f).noOcclusion()));
     public static final DeferredBlock<RBMKColumnBlock> RBMK_REFLECTOR = registerBlock("rbmk_reflector",
-            () -> new RBMKColumnBlock(metalProps(7.0f), RBMKReflectorBlockEntity::new, ModBlockEntities.RBMK_REFLECTOR, "tooltip.fissionworks.rbmk_reflector"));
+            () -> new RBMKColumnBlock(metalProps(7.0f).noOcclusion(), RBMKReflectorBlockEntity::new, ModBlockEntities.RBMK_REFLECTOR, "tooltip.fissionworks.rbmk_reflector"));
     public static final DeferredBlock<RBMKBoilerBlock> RBMK_BOILER = registerBlock("rbmk_boiler",
-            () -> new RBMKBoilerBlock(metalProps(6.0f)));
+            () -> new RBMKBoilerBlock(metalProps(6.0f).noOcclusion()));
     public static final DeferredBlock<RBMKColumnBlock> RBMK_ABSORBER = registerBlock("rbmk_absorber",
-            () -> new RBMKColumnBlock(metalProps(6.0f), RBMKAbsorberBlockEntity::new, ModBlockEntities.RBMK_ABSORBER, "tooltip.fissionworks.rbmk_absorber"));
+            () -> new RBMKColumnBlock(metalProps(6.0f).noOcclusion(), RBMKAbsorberBlockEntity::new, ModBlockEntities.RBMK_ABSORBER, "tooltip.fissionworks.rbmk_absorber"));
     public static final DeferredBlock<RBMKConsoleBlock> RBMK_CONSOLE = registerBlock("rbmk_console",
-            () -> new RBMKConsoleBlock(metalProps(5.0f).lightLevel(s -> 6)));
+            () -> new RBMKConsoleBlock(metalProps(5.0f).noOcclusion().lightLevel(s -> 7)));
 
     // === FUEL CYCLE & STEAM POWER MACHINES ===
     public static final DeferredBlock<NuclearMachineBlock<ChemicalConverterBlockEntity>> CHEMICAL_CONVERTER =
             registerBlock("chemical_converter", () -> new NuclearMachineBlock<>(
-                    metalProps(5.5f), ChemicalConverterBlockEntity::new, ModBlockEntities.CHEMICAL_CONVERTER,
+                    metalProps(5.5f).noOcclusion(), ChemicalConverterBlockEntity::new, ModBlockEntities.CHEMICAL_CONVERTER,
                     (sl, be) -> be.tickServer(sl), ChemicalConverterBlockEntity::getItems, "tooltip.fissionworks.chemical_converter"));
 
     public static final DeferredBlock<NuclearMachineBlock<GasCentrifugeBlockEntity>> GAS_CENTRIFUGE =
             registerBlock("gas_centrifuge", () -> new NuclearMachineBlock<>(
-                    metalProps(5.5f), GasCentrifugeBlockEntity::new, ModBlockEntities.GAS_CENTRIFUGE,
+                    metalProps(5.5f).noOcclusion(), GasCentrifugeBlockEntity::new, ModBlockEntities.GAS_CENTRIFUGE,
                     (sl, be) -> be.tickServer(sl), GasCentrifugeBlockEntity::getItems, "tooltip.fissionworks.gas_centrifuge"));
 
     public static final DeferredBlock<NuclearMachineBlock<FuelAssemblerBlockEntity>> FUEL_ASSEMBLER =
             registerBlock("fuel_assembler", () -> new NuclearMachineBlock<>(
-                    metalProps(5.5f), FuelAssemblerBlockEntity::new, ModBlockEntities.FUEL_ASSEMBLER,
+                    metalProps(5.5f).noOcclusion(), FuelAssemblerBlockEntity::new, ModBlockEntities.FUEL_ASSEMBLER,
                     (sl, be) -> be.tickServer(sl), FuelAssemblerBlockEntity::getItems, "tooltip.fissionworks.fuel_assembler"));
 
     public static final DeferredBlock<NuclearMachineBlock<SteamTurbineBlockEntity>> STEAM_TURBINE =
             registerBlock("steam_turbine", () -> new NuclearMachineBlock<>(
-                    metalProps(6.5f), SteamTurbineBlockEntity::new, ModBlockEntities.STEAM_TURBINE,
+                    metalProps(6.5f).noOcclusion(), SteamTurbineBlockEntity::new, ModBlockEntities.STEAM_TURBINE,
                     (sl, be) -> be.tickServer(sl), null, "tooltip.fissionworks.steam_turbine"));
 
     public static final DeferredBlock<NuclearMachineBlock<CoolingTowerBlockEntity>> COOLING_TOWER =
             registerBlock("cooling_tower", () -> new NuclearMachineBlock<>(
-                    metalProps(5.5f), CoolingTowerBlockEntity::new, ModBlockEntities.COOLING_TOWER,
+                    metalProps(5.5f).noOcclusion(), CoolingTowerBlockEntity::new, ModBlockEntities.COOLING_TOWER,
                     (sl, be) -> be.tickServer(sl), null, "tooltip.fissionworks.cooling_tower"));
 
     public static final DeferredBlock<NuclearMachineBlock<DecontaminatorBlockEntity>> DECONTAMINATOR =
             registerBlock("decontaminator", () -> new NuclearMachineBlock<>(
-                    metalProps(5.0f), DecontaminatorBlockEntity::new, ModBlockEntities.DECONTAMINATOR,
+                    metalProps(5.0f).noOcclusion().lightLevel(s -> 4), DecontaminatorBlockEntity::new, ModBlockEntities.DECONTAMINATOR,
                     (sl, be) -> be.tickServer(sl), null, "tooltip.fissionworks.decontaminator"));
 
     public static final DeferredBlock<ShieldedStorageBlock> WASTE_CASK = registerBlock("waste_cask",
-            () -> new ShieldedStorageBlock(metalProps(7.0f).explosionResistance(40.0f), "tooltip.fissionworks.waste_cask"));
+            () -> new ShieldedStorageBlock(metalProps(7.0f).noOcclusion().explosionResistance(40.0f), "tooltip.fissionworks.waste_cask"));
     public static final DeferredBlock<ShieldedStorageBlock> LEAD_CRATE = registerBlock("lead_crate",
             () -> new ShieldedStorageBlock(metalProps(6.0f).explosionResistance(30.0f), "tooltip.fissionworks.lead_crate"));
 
@@ -143,10 +143,10 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> FUSION_CASING = registerBlock("fusion_casing",
             () -> new Block(metalProps(9.0f).explosionResistance(50.0f)));
     public static final DeferredBlock<Block> FUSION_MAGNET = registerBlock("fusion_magnet",
-            () -> new Block(metalProps(9.5f).explosionResistance(55.0f).lightLevel(s -> 5)));
+            () -> new Block(metalProps(9.5f).noOcclusion().explosionResistance(55.0f).lightLevel(s -> 6)));
     public static final DeferredBlock<NuclearMachineBlock<TokamakCoreBlockEntity>> TOKAMAK_CORE =
             registerBlock("tokamak_core", () -> new NuclearMachineBlock<>(
-                    metalProps(10.0f).explosionResistance(60.0f).lightLevel(s -> 10),
+                    metalProps(10.0f).noOcclusion().explosionResistance(60.0f).lightLevel(s -> 12),
                     TokamakCoreBlockEntity::new, ModBlockEntities.TOKAMAK_CORE,
                     (sl, be) -> be.tickServer(sl), TokamakCoreBlockEntity::getItems,
                     "tooltip.fissionworks.tokamak_core"));

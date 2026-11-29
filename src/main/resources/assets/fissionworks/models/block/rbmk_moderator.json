@@ -36,33 +36,33 @@
                      {
                          "faces":  {
                                        "north":  {
-                                                     "texture":  "#top"
+                                                     "texture":  "#side"
                                                  },
                                        "west":  {
-                                                    "texture":  "#top"
+                                                    "texture":  "#side"
                                                 },
                                        "south":  {
-                                                     "texture":  "#top"
+                                                     "texture":  "#side"
                                                  },
                                        "up":  {
                                                   "texture":  "#top"
                                               },
                                        "east":  {
-                                                    "texture":  "#top"
+                                                    "texture":  "#side"
                                                 },
                                        "down":  {
                                                     "texture":  "#side"
                                                 }
                                    },
                          "from":  [
-                                      1,
+                                      0.5,
                                       14,
-                                      1
+                                      0.5
                                   ],
                          "to":  [
-                                    15,
-                                    16,
-                                    15
+                                    15.5,
+                                    15.6,
+                                    15.5
                                 ]
                      }
                  ],

@@ -1,7 +1,19 @@
 {
     "variants":  {
-                     "":  {
-                              "model":  "fissionworks:block/rbmk_console"
-                          }
+                     "facing=north":  {
+                                          "model":  "fissionworks:block/rbmk_console"
+                                      },
+                     "facing=south":  {
+                                          "model":  "fissionworks:block/rbmk_console",
+                                          "y":  180
+                                      },
+                     "facing=east":  {
+                                         "model":  "fissionworks:block/rbmk_console",
+                                         "y":  90
+                                     },
+                     "facing=west":  {
+                                         "model":  "fissionworks:block/rbmk_console",
+                                         "y":  270
+                                     }
                  }
 }

@@ -4,22 +4,22 @@
                      {
                          "faces":  {
                                        "north":  {
-                                                     "texture":  "#coil"
+                                                     "texture":  "#frame"
                                                  },
                                        "west":  {
-                                                    "texture":  "#coil"
+                                                    "texture":  "#frame"
                                                 },
                                        "south":  {
-                                                     "texture":  "#coil"
+                                                     "texture":  "#frame"
                                                  },
                                        "up":  {
                                                   "texture":  "#coil"
                                               },
                                        "east":  {
-                                                    "texture":  "#coil"
+                                                    "texture":  "#frame"
                                                 },
                                        "down":  {
-                                                    "texture":  "#coil"
+                                                    "texture":  "#frame"
                                                 }
                                    },
                          "from":  [
@@ -29,40 +29,104 @@
                                   ],
                          "to":  [
                                     16,
+                                    2.5,
+                                    16
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#frame"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#frame"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#frame"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#plasma"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#frame"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#frame"
+                                                }
+                                   },
+                         "from":  [
+                                      0,
+                                      13.5,
+                                      0
+                                  ],
+                         "to":  [
+                                    16,
+                                    16,
+                                    16
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#plasma"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#plasma"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#plasma"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#plasma"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#plasma"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#plasma"
+                                                }
+                                   },
+                         "from":  [
+                                      2.5,
+                                      2.5,
+                                      2.5
+                                  ],
+                         "to":  [
+                                    13.5,
+                                    13.5,
+                                    13.5
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#coil"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#coil"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#coil"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#frame"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#coil"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#frame"
+                                                }
+                                   },
+                         "from":  [
+                                      0.5,
+                                      2.5,
+                                      0.5
+                                  ],
+                         "to":  [
                                     3,
-                                    16
-                                ]
-                     },
-                     {
-                         "faces":  {
-                                       "north":  {
-                                                     "texture":  "#core"
-                                                 },
-                                       "west":  {
-                                                    "texture":  "#core"
-                                                },
-                                       "south":  {
-                                                     "texture":  "#core"
-                                                 },
-                                       "up":  {
-                                                  "texture":  "#core"
-                                              },
-                                       "east":  {
-                                                    "texture":  "#core"
-                                                },
-                                       "down":  {
-                                                    "texture":  "#coil"
-                                                }
-                                   },
-                         "from":  [
-                                      2,
-                                      3,
-                                      2
-                                  ],
-                         "to":  [
-                                    14,
-                                    13,
-                                    14
+                                    13.5,
+                                    3
                                 ]
                      },
                      {
@@ -77,30 +141,95 @@
                                                      "texture":  "#coil"
                                                  },
                                        "up":  {
-                                                  "texture":  "#core"
+                                                  "texture":  "#frame"
                                               },
                                        "east":  {
                                                     "texture":  "#coil"
                                                 },
                                        "down":  {
-                                                    "texture":  "#coil"
+                                                    "texture":  "#frame"
                                                 }
                                    },
                          "from":  [
-                                      0,
                                       13,
-                                      0
+                                      2.5,
+                                      0.5
                                   ],
                          "to":  [
-                                    16,
-                                    16,
-                                    16
+                                    15.5,
+                                    13.5,
+                                    3
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#coil"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#coil"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#coil"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#frame"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#coil"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#frame"
+                                                }
+                                   },
+                         "from":  [
+                                      0.5,
+                                      2.5,
+                                      13
+                                  ],
+                         "to":  [
+                                    3,
+                                    13.5,
+                                    15.5
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#coil"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#coil"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#coil"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#frame"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#coil"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#frame"
+                                                }
+                                   },
+                         "from":  [
+                                      13,
+                                      2.5,
+                                      13
+                                  ],
+                         "to":  [
+                                    15.5,
+                                    13.5,
+                                    15.5
                                 ]
                      }
                  ],
     "textures":  {
                      "coil":  "fissionworks:block/fusion_magnet",
-                     "core":  "fissionworks:block/tokamak_core",
-                     "particle":  "fissionworks:block/tokamak_core"
+                     "plasma":  "fissionworks:block/tokamak_core",
+                     "particle":  "fissionworks:block/tokamak_core",
+                     "frame":  "fissionworks:block/fusion_casing"
                  }
 }

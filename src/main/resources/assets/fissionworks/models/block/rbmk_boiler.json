@@ -36,38 +36,71 @@
                      {
                          "faces":  {
                                        "north":  {
-                                                     "texture":  "#top"
+                                                     "texture":  "#side"
                                                  },
                                        "west":  {
-                                                    "texture":  "#top"
+                                                    "texture":  "#side"
                                                 },
                                        "south":  {
-                                                     "texture":  "#top"
+                                                     "texture":  "#side"
                                                  },
                                        "up":  {
                                                   "texture":  "#top"
                                               },
                                        "east":  {
-                                                    "texture":  "#top"
+                                                    "texture":  "#side"
                                                 },
                                        "down":  {
                                                     "texture":  "#side"
                                                 }
                                    },
                          "from":  [
-                                      1,
+                                      0.5,
                                       14,
-                                      1
+                                      0.5
                                   ],
                          "to":  [
-                                    15,
-                                    16,
-                                    15
+                                    15.5,
+                                    15.5,
+                                    15.5
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#pipe"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#pipe"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#pipe"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#top"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#pipe"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#pipe"
+                                                }
+                                   },
+                         "from":  [
+                                      5.5,
+                                      15.5,
+                                      5.5
+                                  ],
+                         "to":  [
+                                    10.5,
+                                    16.8,
+                                    10.5
                                 ]
                      }
                  ],
     "textures":  {
                      "top":  "fissionworks:block/rbmk_boiler_top",
+                     "pipe":  "fissionworks:block/zircaloy_block",
                      "side":  "fissionworks:block/rbmk_side",
                      "particle":  "fissionworks:block/rbmk_side"
                  }

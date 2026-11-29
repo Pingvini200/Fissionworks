@@ -5,6 +5,23 @@ All notable changes to **Fissionworks** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-11-29
+
+### Added
+- **In-World 3D Multiblock Holographic Projections:** Sodium + Iris compatible translucent glowing 3D ghost cubes with floating 3D block previews, red wrong-block warnings, top-center progress & crosshair-target HUD, and auto-completion chime for **5×5 RBMK Core**, **5×5 Tokamak Fusion Ring**, and **Closed Steam Power Loop**
+- **32×32 HD Industrial Visual Overhaul:** Upgraded all 41 block textures to detailed riveted brushed-steel, machined brass/titanium, and crystalline ore 32×32 pixel art
+- **5 Smooth Animated `.png.mcmeta` Textures:** Pulsing Cherenkov-blue active Fuel Channels, glowing magenta Tokamak Plasma Core, flowing cryo-blue Superconducting Magnet Coils, seething molten Corium, and a live flickering CRT oscilloscope monitor on the 3D RBMK Console
+- **15 Multi-Part 3D Industrial Block Models:** Directional sloped RBMK Control Desk (`FACING`) with guarded red mushroom AZ-5 button, brushed tungsten hydraulic control pistons, twin-vessel Chemical Converter, ribbed Gas Centrifuge, gantry Fuel Assembler, copper-stator Steam Turbine, 4-tier Hyperbolic Cooling Tower, HEPA Decontaminator, finned yellow/black Waste Cask, and armored Fusion Magnets + Tokamak Core
+- **Ambient Reactor Particles:** Active RBMK Boilers emit rising steam wisps; active Fuel Rods emit blue Cherenkov glints & sparks
+- **Interactive Handbook & Console Upgrades:** Hoverable 5×5 RBMK, Steam Loop, and 5×5 Tokamak diagrams with 1-click **3D Projection** buttons inside the Handbook, Tokamak Core GUI, and RBMK Console GUI, plus live per-cell temperature tooltips on the 7×7 RBMK heatmap
+
+### Fixed
+- Fixed X-ray face culling between adjacent RBMK columns and custom 3D machines by enabling `.noOcclusion()` on all non-full-cube 3D blocks
+- Fixed 1.21.1 menu blur shader blurring `NuclearManualScreen`
+- Fixed RBMK Console 7×7 heatmap auto-centering on reactor bounding box and widened control rod buttons
+- Calibrated RBMK neutron coupling, passive cooling, and proximity boron control rod damping so `Rods ±10%` and `AZ-5` smoothly govern reactor flux and temperature (`100°C` idle → `650–1100°C` full power)
+- Restored clean UTF-8 Russian localization across all 192 keys in `ru_ru.json`
+
 ## [0.2.0] - 2026-11-29
 
 ### Added

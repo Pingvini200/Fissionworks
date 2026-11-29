@@ -29,7 +29,7 @@
                                   ],
                          "to":  [
                                     16,
-                                    5,
+                                    4,
                                     16
                                 ]
                      },
@@ -55,14 +55,78 @@
                                                 }
                                    },
                          "from":  [
-                                      1,
-                                      5,
-                                      1
+                                      0.8,
+                                      4,
+                                      0.8
                                   ],
                          "to":  [
-                                    15,
-                                    11,
-                                    15
+                                    15.2,
+                                    8,
+                                    15.2
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#wall"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#wall"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#wall"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#wall"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#wall"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#wall"
+                                                }
+                                   },
+                         "from":  [
+                                      1.8,
+                                      8,
+                                      1.8
+                                  ],
+                         "to":  [
+                                    14.2,
+                                    12,
+                                    14.2
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#wall"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#wall"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#wall"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#dark"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#wall"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#wall"
+                                                }
+                                   },
+                         "from":  [
+                                      2.6,
+                                      12,
+                                      2.6
+                                  ],
+                         "to":  [
+                                    13.4,
+                                    14.8,
+                                    13.4
                                 ]
                      },
                      {
@@ -77,18 +141,18 @@
                                                      "texture":  "#rim"
                                                  },
                                        "up":  {
-                                                  "texture":  "#wall"
+                                                  "texture":  "#dark"
                                               },
                                        "east":  {
                                                     "texture":  "#rim"
                                                 },
                                        "down":  {
-                                                    "texture":  "#wall"
+                                                    "texture":  "#rim"
                                                 }
                                    },
                          "from":  [
                                       2,
-                                      11,
+                                      14.8,
                                       2
                                   ],
                          "to":  [
@@ -101,6 +165,7 @@
     "textures":  {
                      "wall":  "fissionworks:block/cooling_tower",
                      "rim":  "fissionworks:block/radiation_shield_concrete",
+                     "dark":  "fissionworks:block/nuclear_graphite_block",
                      "particle":  "fissionworks:block/cooling_tower"
                  }
 }

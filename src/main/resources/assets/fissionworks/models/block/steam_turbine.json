@@ -1,6 +1,171 @@
 {
+    "parent":  "minecraft:block/block",
+    "elements":  [
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#base"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#base"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#base"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#base"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#base"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#base"
+                                                }
+                                   },
+                         "from":  [
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                         "to":  [
+                                    16,
+                                    3,
+                                    16
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#rotor"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#rotor"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#rotor"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#rotor"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#rotor"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#base"
+                                                }
+                                   },
+                         "from":  [
+                                      1.5,
+                                      3,
+                                      1.5
+                                  ],
+                         "to":  [
+                                    14.5,
+                                    13,
+                                    14.5
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#base"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#base"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#base"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#base"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#base"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#base"
+                                                }
+                                   },
+                         "from":  [
+                                      1,
+                                      4,
+                                      4
+                                  ],
+                         "to":  [
+                                    15,
+                                    12,
+                                    6
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#base"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#base"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#base"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#base"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#base"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#base"
+                                                }
+                                   },
+                         "from":  [
+                                      1,
+                                      4,
+                                      10
+                                  ],
+                         "to":  [
+                                    15,
+                                    12,
+                                    12
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#pipe"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#pipe"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#pipe"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#base"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#pipe"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#pipe"
+                                                }
+                                   },
+                         "from":  [
+                                      5,
+                                      13,
+                                      5
+                                  ],
+                         "to":  [
+                                    11,
+                                    16,
+                                    11
+                                ]
+                     }
+                 ],
     "textures":  {
-                     "all":  "fissionworks:block/steam_turbine"
-                 },
-    "parent":  "minecraft:block/cube_all"
+                     "rotor":  "fissionworks:block/steam_turbine",
+                     "pipe":  "fissionworks:block/zircaloy_block",
+                     "particle":  "fissionworks:block/steam_turbine",
+                     "base":  "fissionworks:block/rbmk_side"
+                 }
 }

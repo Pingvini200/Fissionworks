@@ -31,12 +31,21 @@ public class RBMKFuelRodBlock extends RBMKColumnBlock {
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (state.getValue(ACTIVE) && random.nextFloat() < 0.28f) {
-            level.addParticle(ParticleTypes.ELECTRIC_SPARK,
-                    pos.getX() + 0.35 + random.nextDouble() * 0.3,
-                    pos.getY() + 1.05,
-                    pos.getZ() + 0.35 + random.nextDouble() * 0.3,
-                    0.0, 0.03, 0.0);
+        if (state.getValue(ACTIVE)) {
+            if (random.nextFloat() < 0.25f) {
+                level.addParticle(ParticleTypes.ELECTRIC_SPARK,
+                        pos.getX() + 0.35 + random.nextDouble() * 0.3,
+                        pos.getY() + 1.08,
+                        pos.getZ() + 0.35 + random.nextDouble() * 0.3,
+                        0.0, 0.025, 0.0);
+            }
+            if (random.nextFloat() < 0.18f) {
+                level.addParticle(ParticleTypes.GLOW,
+                        pos.getX() + 0.32 + random.nextDouble() * 0.36,
+                        pos.getY() + 1.06,
+                        pos.getZ() + 0.32 + random.nextDouble() * 0.36,
+                        0.0, 0.015, 0.0);
+            }
         }
     }
 

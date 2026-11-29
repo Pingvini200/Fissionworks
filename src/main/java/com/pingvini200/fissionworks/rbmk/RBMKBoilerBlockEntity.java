@@ -5,6 +5,7 @@ import com.pingvini200.fissionworks.registry.ModFluids;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
@@ -117,6 +118,13 @@ public class RBMKBoilerBlockEntity extends RBMKColumnBlockEntity {
                     // Active evaporative cooling draws heat strongly out of the core!
                     float cool = actualWater * (superheated ? 1.45f : 0.95f);
                     this.temperature = Math.max(100.0f, this.temperature - cool);
+
+                    // Visible rising steam wisps from active boiler pressure relief valve
+                    if (level.getGameTime() % 6 == 0) {
+                        level.sendParticles(ParticleTypes.CLOUD,
+                                worldPosition.getX() + 0.5, worldPosition.getY() + 1.12, worldPosition.getZ() + 0.5,
+                                superheated ? 2 : 1, 0.14, 0.04, 0.14, 0.03);
+                    }
                 }
             }
         }

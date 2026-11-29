@@ -1,6 +1,106 @@
 {
+    "parent":  "minecraft:block/block",
+    "elements":  [
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#base"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#base"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#base"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#base"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#base"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#base"
+                                                }
+                                   },
+                         "from":  [
+                                      0.5,
+                                      0,
+                                      0.5
+                                  ],
+                         "to":  [
+                                    15.5,
+                                    3,
+                                    15.5
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#core"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#core"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#core"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#core"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#core"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#base"
+                                                }
+                                   },
+                         "from":  [
+                                      1.5,
+                                      3,
+                                      1.5
+                                  ],
+                         "to":  [
+                                    14.5,
+                                    14,
+                                    14.5
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#base"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#base"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#base"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#core"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#base"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#base"
+                                                }
+                                   },
+                         "from":  [
+                                      0.5,
+                                      14,
+                                      0.5
+                                  ],
+                         "to":  [
+                                    15.5,
+                                    16,
+                                    15.5
+                                ]
+                     }
+                 ],
     "textures":  {
-                     "all":  "fissionworks:block/decontaminator"
-                 },
-    "parent":  "minecraft:block/cube_all"
+                     "core":  "fissionworks:block/decontaminator",
+                     "particle":  "fissionworks:block/decontaminator",
+                     "base":  "fissionworks:block/rbmk_side"
+                 }
 }
