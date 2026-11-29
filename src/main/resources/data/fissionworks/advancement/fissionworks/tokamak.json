@@ -1,0 +1,30 @@
+{
+    "display":  {
+                    "icon":  {
+                                 "id":  "fissionworks:tokamak_core"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.fissionworks.tokamak.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.fissionworks.tokamak.desc"
+                                    },
+                    "frame":  "challenge",
+                    "show_toast":  true,
+                    "announce_to_chat":  true,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "has_item":  {
+                                      "trigger":  "minecraft:inventory_changed",
+                                      "conditions":  {
+                                                         "items":  [
+                                                                       {
+                                                                           "items":  "fissionworks:tokamak_core"
+                                                                       }
+                                                                   ]
+                                                     }
+                                  }
+                 },
+    "parent":  "fissionworks:fissionworks/tritium_breeding"
+}

@@ -1,0 +1,30 @@
+{
+    "display":  {
+                    "icon":  {
+                                 "id":  "fissionworks:tritium_capsule"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.fissionworks.tritium_breeding.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.fissionworks.tritium_breeding.desc"
+                                    },
+                    "frame":  "goal",
+                    "show_toast":  true,
+                    "announce_to_chat":  true,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "has_item":  {
+                                      "trigger":  "minecraft:inventory_changed",
+                                      "conditions":  {
+                                                         "items":  [
+                                                                       {
+                                                                           "items":  "fissionworks:tritium_capsule"
+                                                                       }
+                                                                   ]
+                                                     }
+                                  }
+                 },
+    "parent":  "fissionworks:fissionworks/rbmk_console"
+}

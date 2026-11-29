@@ -1,0 +1,30 @@
+{
+    "display":  {
+                    "icon":  {
+                                 "id":  "fissionworks:fuel_rod_leu_235"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.fissionworks.first_fuel_rod.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.fissionworks.first_fuel_rod.desc"
+                                    },
+                    "frame":  "goal",
+                    "show_toast":  true,
+                    "announce_to_chat":  true,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "has_item":  {
+                                      "trigger":  "minecraft:inventory_changed",
+                                      "conditions":  {
+                                                         "items":  [
+                                                                       {
+                                                                           "items":  "fissionworks:fuel_rod_leu_235"
+                                                                       }
+                                                                   ]
+                                                     }
+                                  }
+                 },
+    "parent":  "fissionworks:fissionworks/centrifuge"
+}

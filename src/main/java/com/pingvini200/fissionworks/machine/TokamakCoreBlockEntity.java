@@ -7,6 +7,7 @@ import com.pingvini200.fissionworks.registry.ModBlockEntities;
 import com.pingvini200.fissionworks.registry.ModBlocks;
 import com.pingvini200.fissionworks.registry.ModFluids;
 import com.pingvini200.fissionworks.registry.ModItems;
+import com.pingvini200.fissionworks.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -17,6 +18,7 @@ import net.minecraft.nbt.IntTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -131,6 +133,9 @@ public class TokamakCoreBlockEntity extends BlockEntity implements MenuProvider 
             energy.extractEnergy(IGNITION_COST, false);
             ignited = true;
             plasmaTempMK = Math.max(plasmaTempMK, 80);
+            if (level != null) {
+                level.playSound(null, worldPosition, ModSounds.TOKAMAK_IGNITE.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
+            }
         }
         setChanged();
     }
@@ -184,7 +189,10 @@ public class TokamakCoreBlockEntity extends BlockEntity implements MenuProvider 
                     ChunkRadiationData.get(level).addRadiation(level.getChunkAt(worldPosition).getPos(), 0.4f);
                 }
 
-                // Luminous star-plasma torus particles along the ring!
+                // Luminous star-plasma torus particles + magnetic hum along the ring!
+                if (level.getGameTime() % 60 == 0) {
+                    level.playSound(null, worldPosition, ModSounds.TOKAMAK_HUM.get(), SoundSource.BLOCKS, 0.55f, 1.0f);
+                }
                 if (level.getGameTime() % 3 == 0) {
                     double angle = (level.getGameTime() * 0.45) % (Math.PI * 2);
                     double px = worldPosition.getX() + 0.5 + Math.cos(angle) * 1.4;

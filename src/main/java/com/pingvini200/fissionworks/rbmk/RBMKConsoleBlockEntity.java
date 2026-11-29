@@ -2,6 +2,7 @@ package com.pingvini200.fissionworks.rbmk;
 
 import com.pingvini200.fissionworks.menu.RBMKConsoleMenu;
 import com.pingvini200.fissionworks.registry.ModBlockEntities;
+import com.pingvini200.fissionworks.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -138,7 +139,7 @@ public class RBMKConsoleBlockEntity extends BlockEntity implements MenuProvider 
             rod.scram();
         }
         if (level != null) {
-            level.playSound(null, worldPosition, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 1.0f, 0.7f);
+            level.playSound(null, worldPosition, ModSounds.AZ5_ALARM.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
         }
         player.displayClientMessage(Component.translatable("message.fissionworks.rbmk.az5_triggered", rods.size())
                 .withStyle(ChatFormatting.RED, ChatFormatting.BOLD), true);

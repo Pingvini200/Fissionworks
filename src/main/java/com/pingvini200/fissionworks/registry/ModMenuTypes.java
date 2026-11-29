@@ -14,6 +14,8 @@ public final class ModMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<RBMKFuelRodMenu>> RBMK_FUEL_ROD =
             MENUS.register("rbmk_fuel_rod", () -> IMenuTypeExtension.create(RBMKFuelRodMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<RBMKBoilerMenu>> RBMK_BOILER =
+            MENUS.register("rbmk_boiler", () -> IMenuTypeExtension.create(RBMKBoilerMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<RBMKConsoleMenu>> RBMK_CONSOLE =
             MENUS.register("rbmk_console", () -> IMenuTypeExtension.create(RBMKConsoleMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<ChemicalConverterMenu>> CHEMICAL_CONVERTER =

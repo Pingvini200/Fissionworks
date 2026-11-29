@@ -5,12 +5,14 @@ import com.pingvini200.fissionworks.item.FuelRodItem;
 import com.pingvini200.fissionworks.item.FuelType;
 import com.pingvini200.fissionworks.menu.RBMKFuelRodMenu;
 import com.pingvini200.fissionworks.registry.ModBlockEntities;
+import com.pingvini200.fissionworks.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -19,6 +21,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
@@ -87,8 +90,30 @@ public class RBMKFuelRodBlockEntity extends RBMKColumnBlockEntity implements Men
         return 1;
     }
 
+    private final IItemHandler automationHandler = new IItemHandler() {
+        @Override public int getSlots() { return 1; }
+        @Override public ItemStack getStackInSlot(int slot) { return inventory.getStackInSlot(slot); }
+        @Override public int getSlotLimit(int slot) { return 1; }
+        @Override public boolean isItemValid(int slot, ItemStack stack) { return stack.getItem() instanceof FuelRodItem; }
+        @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return inventory.insertItem(slot, stack, simulate);
+        }
+        @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            // Only allow pipes/hoppers to auto-extract SPENT fuel rods or bred Tritium Capsules!
+            ItemStack cur = inventory.getStackInSlot(slot);
+            if (cur.isEmpty() || cur.getItem() instanceof FuelRodItem) {
+                return ItemStack.EMPTY;
+            }
+            return inventory.extractItem(slot, amount, simulate);
+        }
+    };
+
     public ItemStackHandler getInventory() {
         return inventory;
+    }
+
+    public IItemHandler getAutomationHandler() {
+        return automationHandler;
     }
 
     public float getLastEmittedFlux() {
@@ -189,6 +214,11 @@ public class RBMKFuelRodBlockEntity extends RBMKColumnBlockEntity implements Men
         float heatMult = FissionworksConfig.RBMK_HEAT_MULTIPLIER.get().floatValue();
         float heatGain = reactivity * fuel.heatPerFlux * 0.95f * heatMult;
         addHeat(heatGain);
+
+        // Critical overheat alarm siren when approaching melting point (>80% of meltdown temp)
+        if (this.temperature >= getMeltdownTemperature() * 0.80f && level.getGameTime() % 50 == 0) {
+            level.playSound(null, worldPosition, ModSounds.MELTDOWN_SIREN.get(), SoundSource.BLOCKS, 0.9f, 1.0f);
+        }
 
         // Deplete fuel rod proportionally to reactivity
         float step = Math.max(0.5f, reactivity * 0.12f) / fuel.lifetimeTicks;

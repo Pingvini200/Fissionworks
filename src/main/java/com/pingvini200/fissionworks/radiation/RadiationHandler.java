@@ -4,6 +4,7 @@ import com.pingvini200.fissionworks.config.FissionworksConfig;
 import com.pingvini200.fissionworks.network.ModNetworking;
 import com.pingvini200.fissionworks.registry.ModAttachments;
 import com.pingvini200.fissionworks.registry.ModItems;
+import com.pingvini200.fissionworks.registry.ModSounds;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -59,9 +60,9 @@ public final class RadiationHandler {
 
         // Geiger counter crackling when carried in inventory
         if (rawTotal > 0.15f && hasGeigerCounter(player)) {
-            float pitch = Math.min(2.0f, 0.9f + (rawTotal / 40.0f));
-            float vol = Math.min(0.45f, 0.12f + (rawTotal / 80.0f));
-            level.playSound(null, player.blockPosition(), SoundEvents.WOODEN_BUTTON_CLICK_ON, SoundSource.PLAYERS, vol, pitch);
+            float pitch = Math.min(1.4f, 0.85f + (rawTotal / 45.0f));
+            float vol = Math.min(0.65f, 0.20f + (rawTotal / 60.0f));
+            level.playSound(null, player.blockPosition(), ModSounds.GEIGER_CLICK.get(), SoundSource.PLAYERS, vol, pitch);
         }
 
         boolean showHud = hasGeigerCounter(player) || protection > 0.0f || dose > 1.0f || rawTotal > 0.1f;

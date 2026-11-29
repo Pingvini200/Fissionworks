@@ -1,0 +1,30 @@
+{
+    "display":  {
+                    "icon":  {
+                                 "id":  "fissionworks:plutonium_239_dust"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.fissionworks.purex.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.fissionworks.purex.desc"
+                                    },
+                    "frame":  "challenge",
+                    "show_toast":  true,
+                    "announce_to_chat":  true,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "has_item":  {
+                                      "trigger":  "minecraft:inventory_changed",
+                                      "conditions":  {
+                                                         "items":  [
+                                                                       {
+                                                                           "items":  "fissionworks:plutonium_239_dust"
+                                                                       }
+                                                                   ]
+                                                     }
+                                  }
+                 },
+    "parent":  "fissionworks:fissionworks/rbmk_console"
+}

@@ -4,6 +4,7 @@ import com.pingvini200.fissionworks.config.FissionworksConfig;
 import com.pingvini200.fissionworks.menu.SteamTurbineMenu;
 import com.pingvini200.fissionworks.registry.ModBlockEntities;
 import com.pingvini200.fissionworks.registry.ModFluids;
+import com.pingvini200.fissionworks.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -12,6 +13,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -125,6 +127,9 @@ public class SteamTurbineBlockEntity extends BlockEntity implements MenuProvider
                 // EnergyStorage doesn't allow receive when maxReceive=0, so update via internal helper
                 addInternalEnergy(added);
                 lastFePerTick = added;
+                if (added > 0 && level.getGameTime() % 40 == 0) {
+                    level.playSound(null, worldPosition, ModSounds.TURBINE_HUM.get(), SoundSource.BLOCKS, 0.45f, 1.0f);
+                }
             }
         }
 

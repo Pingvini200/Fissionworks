@@ -1,0 +1,42 @@
+{
+  "geiger_click": {
+    "subtitle": "subtitles.fissionworks.geiger_click",
+    "sounds": [
+      { "type": "event", "name": "minecraft:block.comparator.click", "volume": 0.45, "pitch": 2.0 },
+      { "type": "event", "name": "minecraft:block.lever.click", "volume": 0.35, "pitch": 1.95 }
+    ]
+  },
+  "az5_alarm": {
+    "subtitle": "subtitles.fissionworks.az5_alarm",
+    "sounds": [
+      { "type": "event", "name": "minecraft:block.anvil.land", "volume": 0.85, "pitch": 0.6 },
+      { "type": "event", "name": "minecraft:block.bell.use", "volume": 0.9, "pitch": 0.55 }
+    ]
+  },
+  "meltdown_siren": {
+    "subtitle": "subtitles.fissionworks.meltdown_siren",
+    "sounds": [
+      { "type": "event", "name": "minecraft:block.beacon.deactivate", "volume": 1.0, "pitch": 0.6 },
+      { "type": "event", "name": "minecraft:block.note_block.bit", "volume": 0.9, "pitch": 0.72 }
+    ]
+  },
+  "tokamak_ignite": {
+    "subtitle": "subtitles.fissionworks.tokamak_ignite",
+    "sounds": [
+      { "type": "event", "name": "minecraft:block.beacon.activate", "volume": 1.0, "pitch": 0.65 },
+      { "type": "event", "name": "minecraft:block.respawn_anchor.charge", "volume": 0.85, "pitch": 0.8 }
+    ]
+  },
+  "tokamak_hum": {
+    "subtitle": "subtitles.fissionworks.tokamak_hum",
+    "sounds": [
+      { "type": "event", "name": "minecraft:block.beacon.ambient", "volume": 0.4, "pitch": 0.65 }
+    ]
+  },
+  "turbine_hum": {
+    "subtitle": "subtitles.fissionworks.turbine_hum",
+    "sounds": [
+      { "type": "event", "name": "minecraft:block.blastfurnace.fire_crackle", "volume": 0.35, "pitch": 0.75 }
+    ]
+  }
+}

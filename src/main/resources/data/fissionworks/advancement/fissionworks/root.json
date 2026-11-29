@@ -1,0 +1,30 @@
+{
+    "display":  {
+                    "icon":  {
+                                 "id":  "fissionworks:nuclear_manual"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.fissionworks.root.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.fissionworks.root.desc"
+                                    },
+                    "frame":  "task",
+                    "show_toast":  true,
+                    "announce_to_chat":  false,
+                    "hidden":  false,
+                    "background":  "fissionworks:textures/block/radiation_shield_concrete.png"
+                },
+    "criteria":  {
+                     "has_item":  {
+                                      "trigger":  "minecraft:inventory_changed",
+                                      "conditions":  {
+                                                         "items":  [
+                                                                       {
+                                                                           "items":  "fissionworks:raw_uraninite"
+                                                                       }
+                                                                   ]
+                                                     }
+                                  }
+                 }
+}

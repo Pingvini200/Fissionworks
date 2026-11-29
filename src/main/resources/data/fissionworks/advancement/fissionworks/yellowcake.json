@@ -1,0 +1,30 @@
+{
+    "display":  {
+                    "icon":  {
+                                 "id":  "fissionworks:yellowcake_dust"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.fissionworks.yellowcake.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.fissionworks.yellowcake.desc"
+                                    },
+                    "frame":  "task",
+                    "show_toast":  true,
+                    "announce_to_chat":  false,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "has_item":  {
+                                      "trigger":  "minecraft:inventory_changed",
+                                      "conditions":  {
+                                                         "items":  [
+                                                                       {
+                                                                           "items":  "fissionworks:yellowcake_dust"
+                                                                       }
+                                                                   ]
+                                                     }
+                                  }
+                 },
+    "parent":  "fissionworks:fissionworks/root"
+}

@@ -15,7 +15,7 @@ public class NuclearMachineScreen<M extends AbstractNuclearMenu> extends Abstrac
     private final Mode mode;
 
     public enum Mode {
-        RBMK_FUEL, CHEMICAL_CONVERTER, GAS_CENTRIFUGE, FUEL_ASSEMBLER, STEAM_TURBINE
+        RBMK_FUEL, RBMK_BOILER, CHEMICAL_CONVERTER, GAS_CENTRIFUGE, FUEL_ASSEMBLER, STEAM_TURBINE
     }
 
     public NuclearMachineScreen(M menu, Inventory inv, Component title, Mode mode) {
@@ -54,6 +54,20 @@ public class NuclearMachineScreen<M extends AbstractNuclearMenu> extends Abstrac
                 gg.drawString(font, String.format("Xe-135: %.1f%%", xe), leftPos + 8, topPos + 48, 0xFFC084FC, false);
                 gg.drawString(font, String.format("FUEL: %.1f%%", remain), leftPos + 106, topPos + 36, 0xFF4ADE80, false);
                 drawBar(gg, leftPos + 8, topPos + 64, 160, 8, temp / 1500.0f, tCol);
+            }
+            case RBMK_BOILER -> {
+                float temp = d.get(0) / 10.0f;
+                int water = d.get(1);
+                int steam = d.get(2);
+                boolean superheated = d.get(3) == 1 || temp >= 550.0f;
+                int tCol = temp > 900 ? 0xFFEF4444 : (temp >= 550 ? 0xFFF59E0B : (temp >= 100 ? 0xFF22D3EE : 0xFF94A3B8));
+                gg.drawString(font, String.format("TEMP: %.1f°C", temp), leftPos + 8, topPos + 22, tCol, false);
+                gg.drawString(font, superheated ? "MODE: SUPERHEATED" : (temp >= 100 ? "MODE: HP STEAM" : "MODE: STANDBY"),
+                        leftPos + 8, topPos + 33, superheated ? 0xFFFACC15 : 0xFF38BDF8, false);
+                gg.drawString(font, "WATER: " + water + " / 16000 mB", leftPos + 8, topPos + 45, 0xFF60A5FA, false);
+                drawBar(gg, leftPos + 8, topPos + 55, 160, 6, water / 16000.0f, 0xFF3B82F6);
+                gg.drawString(font, "STEAM: " + steam + " / 32000 mB", leftPos + 8, topPos + 64, 0xFFE2E8F0, false);
+                drawBar(gg, leftPos + 8, topPos + 74, 160, 6, steam / 32000.0f, superheated ? 0xFFF59E0B : 0xFF38BDF8);
             }
             case CHEMICAL_CONVERTER -> {
                 drawProgressArrow(gg, leftPos + 70, topPos + 38, d.get(0), d.get(1));

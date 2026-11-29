@@ -5,6 +5,15 @@ All notable changes to **Fissionworks** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-11-29
+
+### Added
+- **Custom Nuclear Sound System (`ModSounds` + `sounds.json`):** Dynamic Geiger counter clicks, AZ-5 SCRAM alarm + rod slam, critical overheat meltdown siren (`>80%` melting point), Tokamak plasma ignition + magnetic hum, and Industrial Steam Turbine hum — all with full EN/RU accessibility subtitles and resourcepack `.ogg` override support
+- **Full 32×32 HD Item Icon Overhaul:** Upgraded all **71 items** to crisp outlined 32×32 HD industrial pixel art (finned nuclear Fuel Rods & Spent Rods, analog Geiger Counter with probe wand, digital Dosimeter, forged Reactor Wrench, embossed gold Nuclear Engineer's Handbook, RadAway IV pouch, Potassium Iodide blister pack, Hazmat & Heavy Lead-Lined Hazmat Suits, Superconducting Coils, pressurized Gas Capsules, ceramic Fuel Pellets, Buckets, Ingots, Plates, Dusts, and Crystalline Raw Ores)
+- **Live RBMK Steam Boiler GUI (`RBMKBoilerMenu`):** Right-click an RBMK Boiler (empty hand) to inspect live temperature, HP vs Superheated Steam mode, Water tank bar (`16,000 mB`), and Steam tank bar (`32,000 mB`) — while right-clicking with a Water Bucket still fills `+1,000 mB` directly
+- **Smart RBMK Automation (`RBMKFuelRodBlockEntity.getAutomationHandler()`):** External hoppers, pipes, AE2 buses, and GregTech conveyors can automatically insert fresh Fuel Rods and extract **only Spent Fuel Rods or bred Tritium Capsules** (never pulling active burning rods out of the core!)
+- **10-Node Advancement Progression Tree (`data/fissionworks/advancement/fissionworks/`):** Guided progression from *Nuclear Age* → *Safety First* → *Yellowcake Refining* → *Cascade Enrichment* → *Loaded and Ready* → *Control Room* → *Boiling Point* → *Closed Fuel Cycle (PUREX)* → *Neutron Alchemy (Tritium)* → *Star in a Jar (Tokamak)* — fully localized in EN & RU (`218` lang keys)
+
 ## [0.3.0] - 2026-11-29
 
 ### Added

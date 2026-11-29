@@ -33,6 +33,7 @@ public class Fissionworks {
         ModItems.ITEMS.register(modBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);
         ModMenuTypes.MENUS.register(modBus);
+        ModSounds.SOUNDS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
 
         modBus.addListener(this::onCommonSetup);
@@ -51,9 +52,9 @@ public class Fissionworks {
     }
 
     private void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
-        // RBMK Fuel Rod: Item capability
+        // RBMK Fuel Rod: Smart Item capability (inserts fresh rods, extracts ONLY spent rods & bred Tritium!)
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.RBMK_FUEL_ROD.get(),
-                (be, side) -> be.getInventory());
+                (be, side) -> be.getAutomationHandler());
         // RBMK Boiler: Fluid capability (Water in / Steam out)
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.RBMK_BOILER.get(),
                 (be, side) -> be.getFluidHandler());

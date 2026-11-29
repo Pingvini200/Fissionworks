@@ -39,6 +39,9 @@ public final class FissionworksClient {
         event.register(ModMenuTypes.RBMK_FUEL_ROD.get(),
                 (MenuScreens.ScreenConstructor<RBMKFuelRodMenu, NuclearMachineScreen<RBMKFuelRodMenu>>)
                         (m, inv, t) -> new NuclearMachineScreen<>(m, inv, t, NuclearMachineScreen.Mode.RBMK_FUEL));
+        event.register(ModMenuTypes.RBMK_BOILER.get(),
+                (MenuScreens.ScreenConstructor<RBMKBoilerMenu, NuclearMachineScreen<RBMKBoilerMenu>>)
+                        (m, inv, t) -> new NuclearMachineScreen<>(m, inv, t, NuclearMachineScreen.Mode.RBMK_BOILER));
         event.register(ModMenuTypes.CHEMICAL_CONVERTER.get(),
                 (MenuScreens.ScreenConstructor<ChemicalConverterMenu, NuclearMachineScreen<ChemicalConverterMenu>>)
                         (m, inv, t) -> new NuclearMachineScreen<>(m, inv, t, NuclearMachineScreen.Mode.CHEMICAL_CONVERTER));

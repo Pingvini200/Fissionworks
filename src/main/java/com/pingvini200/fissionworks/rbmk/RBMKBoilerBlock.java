@@ -45,12 +45,7 @@ public class RBMKBoilerBlock extends RBMKColumnBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof RBMKBoilerBlockEntity boiler) {
-            player.displayClientMessage(Component.literal(
-                    String.format("[RBMK BOILER] Temp: %.1f°C | Water: %d mB | Steam: %d mB",
-                            boiler.getTemperature(),
-                            boiler.getWaterTank().getFluidAmount(),
-                            boiler.getSteamTank().getFluidAmount())
-            ).withStyle(ChatFormatting.AQUA), true);
+            player.openMenu(boiler, pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
