@@ -1,0 +1,42 @@
+{
+    "parent":  "minecraft:block/block",
+    "elements":  [
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#side"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#side"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#side"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#lid"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#side"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#side"
+                                                }
+                                   },
+                         "from":  [
+                                      0.3,
+                                      15.6,
+                                      0.3
+                                  ],
+                         "to":  [
+                                    15.7,
+                                    17.4,
+                                    15.7
+                                ]
+                     }
+                 ],
+    "textures":  {
+                     "lid":  "fissionworks:block/rbmk_lid_concrete",
+                     "side":  "fissionworks:block/rbmk_side",
+                     "particle":  "fissionworks:block/rbmk_lid_concrete"
+                 }
+}

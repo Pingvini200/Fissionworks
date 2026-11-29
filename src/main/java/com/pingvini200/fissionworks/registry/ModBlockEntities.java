@@ -36,6 +36,18 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("rbmk_absorber", () ->
                     BlockEntityType.Builder.of(RBMKAbsorberBlockEntity::new, ModBlocks.RBMK_ABSORBER.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RBMKOutgasserBlockEntity>> RBMK_OUTGASSER =
+            BLOCK_ENTITIES.register("rbmk_outgasser", () ->
+                    BlockEntityType.Builder.of(RBMKOutgasserBlockEntity::new, ModBlocks.RBMK_OUTGASSER.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RBMKCoolerBlockEntity>> RBMK_COOLER =
+            BLOCK_ENTITIES.register("rbmk_cooler", () ->
+                    BlockEntityType.Builder.of(RBMKCoolerBlockEntity::new, ModBlocks.RBMK_COOLER.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RBMKAutoControlRodBlockEntity>> RBMK_CONTROL_ROD_AUTO =
+            BLOCK_ENTITIES.register("rbmk_control_rod_auto", () ->
+                    BlockEntityType.Builder.of(RBMKAutoControlRodBlockEntity::new, ModBlocks.RBMK_CONTROL_ROD_AUTO.get()).build(null));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RBMKConsoleBlockEntity>> RBMK_CONSOLE =
             BLOCK_ENTITIES.register("rbmk_console", () ->
                     BlockEntityType.Builder.of(RBMKConsoleBlockEntity::new, ModBlocks.RBMK_CONSOLE.get()).build(null));

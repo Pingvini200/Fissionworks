@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "fissionworks:item/polonium_210_dust"
+                 },
+    "parent":  "minecraft:item/generated"
+}

@@ -1,0 +1,24 @@
+{
+    "key":  {
+                "W":  {
+                          "item":  "minecraft:water_bucket"
+                      },
+                "I":  {
+                          "item":  "minecraft:packed_ice"
+                      },
+                "Z":  {
+                          "item":  "fissionworks:zircaloy_plate"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "ZIZ",
+                    "IWI",
+                    "ZIZ"
+                ],
+    "result":  {
+                   "id":  "fissionworks:rbmk_cooler",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

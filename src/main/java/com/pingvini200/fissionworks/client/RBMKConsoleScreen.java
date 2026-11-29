@@ -51,13 +51,20 @@ public class RBMKConsoleScreen extends AbstractContainerScreen<RBMKConsoleMenu> 
                         b -> sendAction(0))
                 .bounds(rx, ry + 72, rw, 24).build());
 
-        // 3D Hologram Guide button neatly tucked under the 7x7 heatmap!
+        // 3D Hologram Guide buttons (5x5 Starter & 7x7 Full HBM Industrial Core!)
         addRenderableWidget(Button.builder(Component.translatable("gui.fissionworks.console.hologram"),
                         b -> {
                             HologramManager.toggle(MultiblockBlueprint.RBMK_5X5, menu.getConsolePos().offset(0, 0, -3));
                             onClose();
                         })
-                .bounds(leftPos + 10, topPos + 166, 132, 18).build());
+                .bounds(leftPos + 10, topPos + 166, 86, 18).build());
+
+        addRenderableWidget(Button.builder(Component.translatable("gui.fissionworks.console.hologram_7x7"),
+                        b -> {
+                            HologramManager.toggle(MultiblockBlueprint.RBMK_7X7_HBM, menu.getConsolePos().offset(0, 0, -4));
+                            onClose();
+                        })
+                .bounds(leftPos + 98, topPos + 166, 44, 18).build());
     }
 
     private void sendAction(int action) {
@@ -99,6 +106,9 @@ public class RBMKConsoleScreen extends AbstractContainerScreen<RBMKConsoleMenu> 
                 case 4 -> "R";
                 case 5 -> "B";
                 case 6 -> "A";
+                case 7 -> "O";
+                case 8 -> "Q";
+                case 9 -> "G";
                 default -> ".";
             };
             int txtColor = type == 0 ? 0xFF475569 : 0xFFFFFFFF;
@@ -136,6 +146,9 @@ public class RBMKConsoleScreen extends AbstractContainerScreen<RBMKConsoleMenu> 
             case 4 -> 0xFF6366F1; // Reflector
             case 5 -> 0xFF0D9488; // Boiler
             case 6 -> 0xFF4B5563; // Absorber
+            case 7 -> 0xFF7C3AED; // Outgasser / Irradiator
+            case 8 -> 0xFF0891B2; // Cryo Cooler
+            case 9 -> 0xFF15803D; // Auto-Governor Control Rod
             default -> 0xFF1F2937;
         };
     }
@@ -170,6 +183,10 @@ public class RBMKConsoleScreen extends AbstractContainerScreen<RBMKConsoleMenu> 
                         case 3 -> ModBlocks.RBMK_CONTROL_ROD.get().getName();
                         case 4 -> ModBlocks.RBMK_REFLECTOR.get().getName();
                         case 5 -> ModBlocks.RBMK_BOILER.get().getName();
+                        case 6 -> ModBlocks.RBMK_ABSORBER.get().getName();
+                        case 7 -> ModBlocks.RBMK_OUTGASSER.get().getName();
+                        case 8 -> ModBlocks.RBMK_COOLER.get().getName();
+                        case 9 -> ModBlocks.RBMK_CONTROL_ROD_AUTO.get().getName();
                         default -> ModBlocks.RBMK_ABSORBER.get().getName();
                     };
                     ChatFormatting tFmt = temp > 1100 ? ChatFormatting.RED

@@ -1,0 +1,43 @@
+{
+    "render_type":  "minecraft:translucent",
+    "parent":  "minecraft:block/block",
+    "elements":  [
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#side"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#side"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#side"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#glass"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#side"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#glass"
+                                                }
+                                   },
+                         "from":  [
+                                      0.3,
+                                      15.6,
+                                      0.3
+                                  ],
+                         "to":  [
+                                    15.7,
+                                    17.2,
+                                    15.7
+                                ]
+                     }
+                 ],
+    "textures":  {
+                     "glass":  "fissionworks:block/rbmk_lid_glass",
+                     "side":  "fissionworks:block/rbmk_side",
+                     "particle":  "fissionworks:block/rbmk_lid_glass"
+                 }
+}

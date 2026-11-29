@@ -1,0 +1,27 @@
+{
+    "key":  {
+                "C":  {
+                          "item":  "minecraft:comparator"
+                      },
+                "R":  {
+                          "item":  "minecraft:redstone"
+                      },
+                "M":  {
+                          "item":  "fissionworks:zircaloy_plate"
+                      },
+                "B":  {
+                          "item":  "fissionworks:rbmk_control_rod"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "RCR",
+                    "BMB",
+                    "RCR"
+                ],
+    "result":  {
+                   "id":  "fissionworks:rbmk_control_rod_auto",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

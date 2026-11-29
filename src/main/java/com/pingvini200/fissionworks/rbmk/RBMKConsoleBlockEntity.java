@@ -134,12 +134,27 @@ public class RBMKConsoleBlockEntity extends BlockEntity implements MenuProvider 
     }
 
     public void triggerAz5Scram(ServerPlayer player) {
+        // Check Chernobyl / HBM Graphite-Tip positive reactivity spike on hot Xenon-poisoned fuel channels!
+        int tipSpikes = 0;
+        BlockPos center = resolveAnchor();
+        if (center != null && level != null) {
+            for (int i = 0; i < CELLS; i++) {
+                if (getColumnAtCell(center, i) instanceof RBMKFuelRodBlockEntity fuel) {
+                    if (fuel.triggerGraphiteTipSpike()) tipSpikes++;
+                }
+            }
+        }
+
         List<RBMKControlRodBlockEntity> rods = getAllControlRods();
         for (RBMKControlRodBlockEntity rod : rods) {
             rod.scram();
         }
         if (level != null) {
             level.playSound(null, worldPosition, ModSounds.AZ5_ALARM.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
+        }
+        if (tipSpikes > 0) {
+            player.displayClientMessage(Component.translatable("message.fissionworks.rbmk.az5_tip_spike", tipSpikes)
+                    .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), false);
         }
         player.displayClientMessage(Component.translatable("message.fissionworks.rbmk.az5_triggered", rods.size())
                 .withStyle(ChatFormatting.RED, ChatFormatting.BOLD), true);

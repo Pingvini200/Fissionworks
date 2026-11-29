@@ -100,6 +100,12 @@ public final class ModBlocks {
             () -> new RBMKBoilerBlock(metalProps(6.0f).noOcclusion()));
     public static final DeferredBlock<RBMKColumnBlock> RBMK_ABSORBER = registerBlock("rbmk_absorber",
             () -> new RBMKColumnBlock(metalProps(6.0f).noOcclusion(), RBMKAbsorberBlockEntity::new, ModBlockEntities.RBMK_ABSORBER, "tooltip.fissionworks.rbmk_absorber"));
+    public static final DeferredBlock<RBMKOutgasserBlock> RBMK_OUTGASSER = registerBlock("rbmk_outgasser",
+            () -> new RBMKOutgasserBlock(metalProps(6.5f).noOcclusion()));
+    public static final DeferredBlock<RBMKCoolerBlock> RBMK_COOLER = registerBlock("rbmk_cooler",
+            () -> new RBMKCoolerBlock(metalProps(6.0f).noOcclusion()));
+    public static final DeferredBlock<RBMKAutoControlRodBlock> RBMK_CONTROL_ROD_AUTO = registerBlock("rbmk_control_rod_auto",
+            () -> new RBMKAutoControlRodBlock(metalProps(6.5f).noOcclusion()));
     public static final DeferredBlock<RBMKConsoleBlock> RBMK_CONSOLE = registerBlock("rbmk_console",
             () -> new RBMKConsoleBlock(metalProps(5.0f).noOcclusion().lightLevel(s -> 7)));
 

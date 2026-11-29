@@ -4,6 +4,7 @@ import com.pingvini200.fissionworks.config.FissionworksConfig;
 import com.pingvini200.fissionworks.item.FuelRodItem;
 import com.pingvini200.fissionworks.item.FuelType;
 import com.pingvini200.fissionworks.menu.RBMKFuelRodMenu;
+import com.pingvini200.fissionworks.radiation.ChunkRadiationData;
 import com.pingvini200.fissionworks.registry.ModBlockEntities;
 import com.pingvini200.fissionworks.registry.ModSounds;
 import net.minecraft.core.BlockPos;
@@ -63,6 +64,8 @@ public class RBMKFuelRodBlockEntity extends RBMKColumnBlockEntity implements Men
                     ItemStack rod = inventory.getStackInSlot(0);
                     yield rod.getItem() instanceof FuelRodItem ? Math.round((1.0f - FuelRodItem.getDepletion(rod)) * 1000.0f) : 0;
                 }
+                case 4 -> columnHeight;
+                case 5 -> getLidType();
                 default -> 0;
             };
         }
@@ -72,7 +75,7 @@ public class RBMKFuelRodBlockEntity extends RBMKColumnBlockEntity implements Men
 
         @Override
         public int getCount() {
-            return 4;
+            return 6;
         }
     };
 
@@ -122,6 +125,20 @@ public class RBMKFuelRodBlockEntity extends RBMKColumnBlockEntity implements Men
 
     public float getXenonLevel() {
         return xenonLevel;
+    }
+
+    /**
+     * Iconic Chernobyl / HBM Graphite-Tip AZ-5 Positive Reactivity Spike:
+     * Slamming AZ-5 on a hot (>750C), Xenon-poisoned (>30%) channel triggers a sudden power surge!
+     */
+    public boolean triggerGraphiteTipSpike() {
+        if (this.temperature >= 750.0f && this.xenonLevel >= 30.0f && !inventory.getStackInSlot(0).isEmpty()) {
+            addHeat(135.0f * getHeightScale());
+            this.xenonLevel = Math.max(0.0f, this.xenonLevel - 15.0f);
+            setChanged();
+            return true;
+        }
+        return false;
     }
 
     @Override
@@ -205,15 +222,26 @@ public class RBMKFuelRodBlockEntity extends RBMKColumnBlockEntity implements Men
         this.xenonLevel = xenon;
         FuelRodItem.setXenon(stack, xenon);
 
-        // Emit fast neutrons in 4 cardinal directions
-        float emitted = ((fuel.fluxYield * 0.45f) + (reactivity * 0.95f)) * controlRodFactor;
+        // Emit fast neutrons in 4 cardinal directions (scaled by vertical column height 1..5!)
+        float hScale = getHeightScale();
+        float emitted = ((fuel.fluxYield * 0.45f) + (reactivity * 0.95f)) * controlRodFactor * hScale;
         this.lastEmittedFlux = emitted;
         emitNeutronRays(level, emitted * 0.30f);
 
-        // Heat generation proportional to reactivity
+        // Heat generation proportional to reactivity & column height
         float heatMult = FissionworksConfig.RBMK_HEAT_MULTIPLIER.get().floatValue();
-        float heatGain = reactivity * fuel.heatPerFlux * 0.95f * heatMult;
+        float heatGain = reactivity * fuel.heatPerFlux * 0.95f * heatMult * hScale;
         addHeat(heatGain);
+
+        // HBM Open-Lid Radiation Hazard: unshielded open fuel channels leak gamma/neutron rads upward!
+        if (FissionworksConfig.ENABLE_RADIATION.get() && level.getGameTime() % 20 == 0 && emitted > 0.5f) {
+            int lid = getLidType();
+            float leakMult = lid == 0 ? 1.0f : (lid == 2 ? 0.10f : 0.0f);
+            if (leakMult > 0.0f) {
+                float radLeak = (0.35f + emitted * 0.025f) * leakMult;
+                ChunkRadiationData.get(level).addRadiation(level.getChunkAt(worldPosition).getPos(), radLeak);
+            }
+        }
 
         // Critical overheat alarm siren when approaching melting point (>80% of meltdown temp)
         if (this.temperature >= getMeltdownTemperature() * 0.80f && level.getGameTime() % 50 == 0) {
@@ -264,6 +292,11 @@ public class RBMKFuelRodBlockEntity extends RBMKColumnBlockEntity implements Men
                     // Partial attenuation as neutrons pass through fuel rod
                     fast *= 0.45f;
                     thermal *= 0.25f;
+                } else if (col instanceof RBMKOutgasserBlockEntity outgasser) {
+                    // HBM Outgasser / Irradiator absorbs neutron flux to transmute materials!
+                    outgasser.receiveNeutrons(fast, thermal);
+                    fast *= 0.50f;
+                    thermal *= 0.30f;
                 }
             }
         }

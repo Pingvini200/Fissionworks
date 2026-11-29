@@ -15,7 +15,7 @@ public class NuclearMachineScreen<M extends AbstractNuclearMenu> extends Abstrac
     private final Mode mode;
 
     public enum Mode {
-        RBMK_FUEL, RBMK_BOILER, CHEMICAL_CONVERTER, GAS_CENTRIFUGE, FUEL_ASSEMBLER, STEAM_TURBINE
+        RBMK_FUEL, RBMK_BOILER, RBMK_OUTGASSER, CHEMICAL_CONVERTER, GAS_CENTRIFUGE, FUEL_ASSEMBLER, STEAM_TURBINE
     }
 
     public NuclearMachineScreen(M menu, Inventory inv, Component title, Mode mode) {
@@ -48,12 +48,26 @@ public class NuclearMachineScreen<M extends AbstractNuclearMenu> extends Abstrac
                 float flux = d.get(1) / 10.0f;
                 float xe = d.get(2) / 10.0f;
                 float remain = d.get(3) / 10.0f;
+                int colH = Math.max(1, d.get(4));
+                int lid = d.get(5);
                 int tCol = temp > 1000 ? 0xFFEF4444 : (temp > 500 ? 0xFFF59E0B : 0xFF38BDF8);
-                gg.drawString(font, String.format("TEMP: %.1f°C", temp), leftPos + 8, topPos + 24, tCol, false);
-                gg.drawString(font, String.format("FLUX: %.1f", flux), leftPos + 8, topPos + 36, 0xFF22D3EE, false);
-                gg.drawString(font, String.format("Xe-135: %.1f%%", xe), leftPos + 8, topPos + 48, 0xFFC084FC, false);
-                gg.drawString(font, String.format("FUEL: %.1f%%", remain), leftPos + 106, topPos + 36, 0xFF4ADE80, false);
+                gg.drawString(font, String.format("TEMP: %.1f°C", temp), leftPos + 8, topPos + 21, tCol, false);
+                gg.drawString(font, String.format("FLUX: %.1f", flux), leftPos + 8, topPos + 32, 0xFF22D3EE, false);
+                gg.drawString(font, String.format("Xe-135: %.1f%%", xe), leftPos + 8, topPos + 43, 0xFFC084FC, false);
+                gg.drawString(font, String.format("FUEL: %.1f%%", remain), leftPos + 106, topPos + 21, 0xFF4ADE80, false);
+                gg.drawString(font, "H:" + colH + "x", leftPos + 106, topPos + 32, 0xFFFACC15, false);
+                String lidTxt = lid == 1 ? "SHIELD" : (lid == 2 ? "GLASS" : "OPEN!");
+                int lidCol = lid == 1 ? 0xFF4ADE80 : (lid == 2 ? 0xFF38BDF8 : 0xFFEF4444);
+                gg.drawString(font, "LID:" + lidTxt, leftPos + 106, topPos + 43, lidCol, false);
                 drawBar(gg, leftPos + 8, topPos + 64, 160, 8, temp / 1500.0f, tCol);
+            }
+            case RBMK_OUTGASSER -> {
+                drawProgressArrow(gg, leftPos + 72, topPos + 37, d.get(0), d.get(1));
+                float temp = d.get(2) / 10.0f;
+                float flux = d.get(3) / 10.0f;
+                int colH = Math.max(1, d.get(4));
+                gg.drawString(font, String.format("TEMP: %.1f°C", temp), leftPos + 8, topPos + 21, 0xFFF59E0B, false);
+                gg.drawString(font, String.format("FLUX: %.1f (H:%dx)", flux, colH), leftPos + 8, topPos + 60, 0xFFA855F7, false);
             }
             case RBMK_BOILER -> {
                 float temp = d.get(0) / 10.0f;

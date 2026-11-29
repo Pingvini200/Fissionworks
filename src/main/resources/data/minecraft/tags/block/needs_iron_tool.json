@@ -36,6 +36,9 @@
                    "fissionworks:decontaminator",
                    "fissionworks:fusion_casing",
                    "fissionworks:fusion_magnet",
-                   "fissionworks:tokamak_core"
+                   "fissionworks:tokamak_core",
+                   "fissionworks:rbmk_outgasser",
+                   "fissionworks:rbmk_cooler",
+                   "fissionworks:rbmk_control_rod_auto"
                ]
 }

@@ -1,0 +1,21 @@
+{
+    "key":  {
+                "G":  {
+                          "item":  "minecraft:glass"
+                      },
+                "L":  {
+                          "item":  "fissionworks:lead_plate"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "LGL",
+                    "GGG",
+                    "LGL"
+                ],
+    "result":  {
+                   "id":  "fissionworks:rbmk_glass_lid",
+                   "count":  4
+               },
+    "type":  "minecraft:crafting_shaped"
+}

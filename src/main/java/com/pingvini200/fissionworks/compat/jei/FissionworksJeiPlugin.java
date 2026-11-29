@@ -47,6 +47,8 @@ public class FissionworksJeiPlugin implements IModPlugin {
             RecipeType.create(Fissionworks.MOD_ID, "fuel_assembler", ProcessEntry.class);
     public static final RecipeType<ProcessEntry> RBMK_TYPE =
             RecipeType.create(Fissionworks.MOD_ID, "rbmk_fission", ProcessEntry.class);
+    public static final RecipeType<ProcessEntry> OUTGASSER_TYPE =
+            RecipeType.create(Fissionworks.MOD_ID, "rbmk_outgasser", ProcessEntry.class);
 
     public record ProcessEntry(
             List<ItemStack> itemInputs,
@@ -68,7 +70,8 @@ public class FissionworksJeiPlugin implements IModPlugin {
                 new NuclearProcessCategory(gui, CHEMICAL_TYPE, ModBlocks.CHEMICAL_CONVERTER.get().asItem(), "block.fissionworks.chemical_converter"),
                 new NuclearProcessCategory(gui, CENTRIFUGE_TYPE, ModBlocks.GAS_CENTRIFUGE.get().asItem(), "block.fissionworks.gas_centrifuge"),
                 new NuclearProcessCategory(gui, ASSEMBLER_TYPE, ModBlocks.FUEL_ASSEMBLER.get().asItem(), "block.fissionworks.fuel_assembler"),
-                new NuclearProcessCategory(gui, RBMK_TYPE, ModBlocks.RBMK_FUEL_ROD.get().asItem(), "block.fissionworks.rbmk_fuel_rod")
+                new NuclearProcessCategory(gui, RBMK_TYPE, ModBlocks.RBMK_FUEL_ROD.get().asItem(), "block.fissionworks.rbmk_fuel_rod"),
+                new NuclearProcessCategory(gui, OUTGASSER_TYPE, ModBlocks.RBMK_OUTGASSER.get().asItem(), "block.fissionworks.rbmk_outgasser")
         );
     }
 
@@ -78,6 +81,7 @@ public class FissionworksJeiPlugin implements IModPlugin {
         reg.addRecipeCatalyst(new ItemStack(ModBlocks.GAS_CENTRIFUGE.get()), CENTRIFUGE_TYPE);
         reg.addRecipeCatalyst(new ItemStack(ModBlocks.FUEL_ASSEMBLER.get()), ASSEMBLER_TYPE);
         reg.addRecipeCatalyst(new ItemStack(ModBlocks.RBMK_FUEL_ROD.get()), RBMK_TYPE);
+        reg.addRecipeCatalyst(new ItemStack(ModBlocks.RBMK_OUTGASSER.get()), OUTGASSER_TYPE);
     }
 
     @Override
@@ -140,6 +144,20 @@ public class FissionworksJeiPlugin implements IModPlugin {
                 fissionEntry(ModItems.FUEL_ROD_TH_232.get()),
                 fissionEntry(ModItems.FUEL_ROD_PU_239.get()),
                 fissionEntry(ModItems.TARGET_ROD_LITHIUM.get())
+        ));
+
+        // 5. HBM RBMK Outgasser / Neutron Irradiation Transmutation
+        reg.addRecipes(OUTGASSER_TYPE, List.of(
+                new ProcessEntry(List.of(new ItemStack(ModItems.LITHIUM_DUST.get())), FluidStack.EMPTY,
+                        List.of(new ItemStack(ModItems.TRITIUM_CAPSULE.get())), FluidStack.EMPTY, "900 Flux | Tritium Breeding"),
+                new ProcessEntry(List.of(new ItemStack(ModItems.URANIUM_238_DUST.get())), FluidStack.EMPTY,
+                        List.of(new ItemStack(ModItems.PLUTONIUM_239_DUST.get())), FluidStack.EMPTY, "1500 Flux | Pu-239 Breeding"),
+                new ProcessEntry(List.of(new ItemStack(ModItems.THORIUM_232_DUST.get())), FluidStack.EMPTY,
+                        List.of(new ItemStack(ModItems.URANIUM_233_DUST.get())), FluidStack.EMPTY, "1300 Flux | U-233 Breeding"),
+                new ProcessEntry(List.of(new ItemStack(ModItems.LEAD_INGOT.get())), FluidStack.EMPTY,
+                        List.of(new ItemStack(ModItems.POLONIUM_210_DUST.get())), FluidStack.EMPTY, "2000 Flux | Exotic Po-210"),
+                new ProcessEntry(List.of(new ItemStack(ModItems.NUCLEAR_GRAPHITE_INGOT.get())), FluidStack.EMPTY,
+                        List.of(new ItemStack(net.minecraft.world.item.Items.DIAMOND)), FluidStack.EMPTY, "2800 Flux | Neutron Compression")
         ));
     }
 

@@ -86,9 +86,12 @@ public class NuclearManualItem extends Item {
         return st.is(ModBlocks.RBMK_FUEL_ROD.get())
                 || st.is(ModBlocks.RBMK_MODERATOR.get())
                 || st.is(ModBlocks.RBMK_CONTROL_ROD.get())
+                || st.is(ModBlocks.RBMK_CONTROL_ROD_AUTO.get())
                 || st.is(ModBlocks.RBMK_REFLECTOR.get())
                 || st.is(ModBlocks.RBMK_BOILER.get())
-                || st.is(ModBlocks.RBMK_ABSORBER.get());
+                || st.is(ModBlocks.RBMK_ABSORBER.get())
+                || st.is(ModBlocks.RBMK_OUTGASSER.get())
+                || st.is(ModBlocks.RBMK_COOLER.get());
     }
 
     @Override

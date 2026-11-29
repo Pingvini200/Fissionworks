@@ -58,6 +58,12 @@ public class Fissionworks {
         // RBMK Boiler: Fluid capability (Water in / Steam out)
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.RBMK_BOILER.get(),
                 (be, side) -> be.getFluidHandler());
+        // RBMK Outgasser: Smart Item capability (Input slot 0 / Output slot 1)
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.RBMK_OUTGASSER.get(),
+                (be, side) -> be.getAutomationHandler());
+        // RBMK Cryo Cooler: Fluid capability (Water coolant in)
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.RBMK_COOLER.get(),
+                (be, side) -> be.getFluidHandler());
 
         // Chemical Converter: Item + Fluid + Energy
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.CHEMICAL_CONVERTER.get(),

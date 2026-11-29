@@ -19,13 +19,18 @@ public final class ModCreativeTabs {
                     .displayItems((params, output) -> {
                         output.accept(ModItems.NUCLEAR_MANUAL.get());
 
-                        // RBMK Reactor Columns & Console
+                        // RBMK Reactor Columns, Lids & Console (HBM Full Suite!)
                         output.accept(ModBlocks.RBMK_FUEL_ROD.get());
                         output.accept(ModBlocks.RBMK_MODERATOR.get());
                         output.accept(ModBlocks.RBMK_CONTROL_ROD.get());
+                        output.accept(ModBlocks.RBMK_CONTROL_ROD_AUTO.get());
                         output.accept(ModBlocks.RBMK_REFLECTOR.get());
                         output.accept(ModBlocks.RBMK_BOILER.get());
                         output.accept(ModBlocks.RBMK_ABSORBER.get());
+                        output.accept(ModBlocks.RBMK_OUTGASSER.get());
+                        output.accept(ModBlocks.RBMK_COOLER.get());
+                        output.accept(ModItems.RBMK_LID.get());
+                        output.accept(ModItems.RBMK_GLASS_LID.get());
                         output.accept(ModBlocks.RBMK_CONSOLE.get());
 
                         // Fuel Cycle, Power & Shielding Machines
@@ -83,6 +88,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.PLUTONIUM_239_DUST.get());
                         output.accept(ModItems.NEPTUNIUM_237_DUST.get());
                         output.accept(ModItems.AMERICIUM_241_DUST.get());
+                        output.accept(ModItems.POLONIUM_210_DUST.get());
                         output.accept(ModItems.NUCLEAR_WASTE.get());
 
                         // Materials, Ores, Structural & Fluids

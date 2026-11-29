@@ -6,6 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -14,11 +15,15 @@ import net.minecraft.world.level.block.state.BlockState;
  * Supports live adjustment via right-click, Redstone analog strength, or RBMK Control Console / AZ-5!
  */
 public class RBMKControlRodBlockEntity extends RBMKColumnBlockEntity {
-    private float insertion = 0.5f;
-    private float targetInsertion = 0.5f;
+    protected float insertion = 0.5f;
+    protected float targetInsertion = 0.5f;
 
     public RBMKControlRodBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.RBMK_CONTROL_ROD.get(), pos, state);
+        this(ModBlockEntities.RBMK_CONTROL_ROD.get(), pos, state);
+    }
+
+    protected RBMKControlRodBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
     }
 
     @Override

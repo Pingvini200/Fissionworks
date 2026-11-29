@@ -33,6 +33,7 @@ public final class RadiationRegistry {
         register(ModItems.PLUTONIUM_239_DUST.get(), 7.50f);
         register(ModItems.NEPTUNIUM_237_DUST.get(), 4.20f);
         register(ModItems.AMERICIUM_241_DUST.get(), 9.00f);
+        register(ModItems.POLONIUM_210_DUST.get(), 24.00f);
         register(ModItems.NUCLEAR_WASTE.get(), 16.00f);
 
         // Pellets

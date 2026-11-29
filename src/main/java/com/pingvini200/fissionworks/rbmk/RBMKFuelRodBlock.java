@@ -21,11 +21,12 @@ public class RBMKFuelRodBlock extends RBMKColumnBlock {
 
     public RBMKFuelRodBlock(Properties properties) {
         super(properties, RBMKFuelRodBlockEntity::new, ModBlockEntities.RBMK_FUEL_ROD, "tooltip.fissionworks.rbmk_fuel_rod");
-        registerDefaultState(stateDefinition.any().setValue(ACTIVE, false));
+        registerDefaultState(stateDefinition.any().setValue(STACKED, false).setValue(LID, 0).setValue(ACTIVE, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
         builder.add(ACTIVE);
     }
 
@@ -51,6 +52,11 @@ public class RBMKFuelRodBlock extends RBMKColumnBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (state.getValue(STACKED)) return InteractionResult.PASS;
+        if (state.getValue(LID) > 0 && player.isShiftKeyDown()) {
+            popLid(state, level, pos, player);
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof RBMKFuelRodBlockEntity be) {
             player.openMenu(be, pos);
         }

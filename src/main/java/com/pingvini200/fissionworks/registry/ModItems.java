@@ -43,7 +43,10 @@ public final class ModItems {
     public static final DeferredItem<Item> PLUTONIUM_239_DUST = simple("plutonium_239_dust");
     public static final DeferredItem<Item> NEPTUNIUM_237_DUST = simple("neptunium_237_dust");
     public static final DeferredItem<Item> AMERICIUM_241_DUST = simple("americium_241_dust");
+    public static final DeferredItem<Item> POLONIUM_210_DUST = simple("polonium_210_dust");
     public static final DeferredItem<Item> NUCLEAR_WASTE = simple("nuclear_waste");
+    public static final DeferredItem<Item> RBMK_LID = simple("rbmk_lid");
+    public static final DeferredItem<Item> RBMK_GLASS_LID = simple("rbmk_glass_lid");
 
     // === FUEL PELLETS ===
     public static final DeferredItem<Item> LEU_235_PELLET = simple("leu_235_pellet");

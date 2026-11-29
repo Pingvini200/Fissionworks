@@ -1,10 +1,48 @@
 {
-    "variants":  {
-                     "active=false":  {
-                                          "model":  "fissionworks:block/rbmk_fuel_rod"
-                                      },
-                     "active=true":  {
-                                         "model":  "fissionworks:block/rbmk_fuel_rod_active"
-                                     }
-                 }
+    "multipart":  [
+                      {
+                          "when":  {
+                                       "stacked":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "fissionworks:block/rbmk_shaft"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "active":  "false",
+                                       "stacked":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "fissionworks:block/rbmk_fuel_rod"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "active":  "true",
+                                       "stacked":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "fissionworks:block/rbmk_fuel_rod_active"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "lid":  "1",
+                                       "stacked":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "fissionworks:block/rbmk_lid_concrete"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "lid":  "2",
+                                       "stacked":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "fissionworks:block/rbmk_lid_glass"
+                                    }
+                      }
+                  ]
 }

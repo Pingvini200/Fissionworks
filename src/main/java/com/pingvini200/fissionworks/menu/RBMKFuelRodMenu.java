@@ -12,7 +12,7 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 
 public class RBMKFuelRodMenu extends AbstractNuclearMenu {
     public RBMKFuelRodMenu(int id, Inventory playerInv, FriendlyByteBuf buf) {
-        this(id, playerInv, playerInv.player.level().getBlockEntity(buf.readBlockPos()), new SimpleContainerData(4));
+        this(id, playerInv, playerInv.player.level().getBlockEntity(buf.readBlockPos()), new SimpleContainerData(6));
     }
 
     public RBMKFuelRodMenu(int id, Inventory playerInv, BlockEntity be, ContainerData data) {

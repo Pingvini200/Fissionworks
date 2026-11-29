@@ -1,7 +1,38 @@
 {
-    "variants":  {
-                     "":  {
-                              "model":  "fissionworks:block/rbmk_reflector"
-                          }
-                 }
+    "multipart":  [
+                      {
+                          "when":  {
+                                       "stacked":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "fissionworks:block/rbmk_shaft"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "stacked":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "fissionworks:block/rbmk_reflector"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "lid":  "1",
+                                       "stacked":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "fissionworks:block/rbmk_lid_concrete"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "lid":  "2",
+                                       "stacked":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "fissionworks:block/rbmk_lid_glass"
+                                    }
+                      }
+                  ]
 }

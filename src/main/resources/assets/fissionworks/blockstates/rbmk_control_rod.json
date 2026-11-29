@@ -1,13 +1,57 @@
 {
-    "variants":  {
-                     "level=1":  {
-                                     "model":  "fissionworks:block/rbmk_control_rod_1"
-                                 },
-                     "level=0":  {
-                                     "model":  "fissionworks:block/rbmk_control_rod_0"
-                                 },
-                     "level=2":  {
-                                     "model":  "fissionworks:block/rbmk_control_rod_2"
-                                 }
-                 }
+    "multipart":  [
+                      {
+                          "when":  {
+                                       "stacked":  "true"
+                                   },
+                          "apply":  {
+                                        "model":  "fissionworks:block/rbmk_shaft"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "level":  "0",
+                                       "stacked":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "fissionworks:block/rbmk_control_rod_0"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "level":  "1",
+                                       "stacked":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "fissionworks:block/rbmk_control_rod_1"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "level":  "2",
+                                       "stacked":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "fissionworks:block/rbmk_control_rod_2"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "lid":  "1",
+                                       "stacked":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "fissionworks:block/rbmk_lid_concrete"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "lid":  "2",
+                                       "stacked":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "fissionworks:block/rbmk_lid_glass"
+                                    }
+                      }
+                  ]
 }

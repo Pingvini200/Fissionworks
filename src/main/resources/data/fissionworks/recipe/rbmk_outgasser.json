@@ -1,0 +1,27 @@
+{
+    "key":  {
+                "L":  {
+                          "item":  "fissionworks:lead_plate"
+                      },
+                "B":  {
+                          "item":  "fissionworks:beryllium_ingot"
+                      },
+                "F":  {
+                          "item":  "minecraft:hopper"
+                      },
+                "Z":  {
+                          "item":  "fissionworks:zircaloy_plate"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "ZLZ",
+                    "BFB",
+                    "ZLZ"
+                ],
+    "result":  {
+                   "id":  "fissionworks:rbmk_outgasser",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

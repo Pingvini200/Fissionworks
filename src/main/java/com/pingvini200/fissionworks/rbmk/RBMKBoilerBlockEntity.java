@@ -125,9 +125,11 @@ public class RBMKBoilerBlockEntity extends RBMKColumnBlockEntity implements Menu
     @Override
     protected void tickColumn(ServerLevel level) {
         if (this.temperature > 100.0f && waterTank.getFluidAmount() >= 5) {
+            float hScale = getHeightScale();
             boolean superheated = this.temperature >= 550.0f;
-            int waterUse = Math.min(waterTank.getFluidAmount(), Math.max(5, Math.round((this.temperature - 100.0f) * 0.12f)));
-            int steamOut = waterUse * (superheated ? 12 : 8);
+            int waterUse = Math.min(waterTank.getFluidAmount(), Math.max(5, Math.round((this.temperature - 100.0f) * 0.14f * hScale)));
+            int steamMult = this.temperature >= 800.0f ? 16 : (superheated ? 12 : 8);
+            int steamOut = waterUse * steamMult;
             FluidStack produced = new FluidStack(
                     superheated ? ModFluids.SUPERHEATED_STEAM_SOURCE.get() : ModFluids.HP_STEAM_SOURCE.get(),
                     steamOut
@@ -137,10 +139,10 @@ public class RBMKBoilerBlockEntity extends RBMKColumnBlockEntity implements Menu
             if (steamTank.isEmpty() || FluidStack.isSameFluidSameComponents(steamTank.getFluid(), produced)) {
                 int filled = steamTank.fill(produced, IFluidHandler.FluidAction.EXECUTE);
                 if (filled > 0) {
-                    int actualWater = Math.max(1, (int) Math.ceil(filled / (double) (superheated ? 12 : 8)));
+                    int actualWater = Math.max(1, (int) Math.ceil(filled / (double) steamMult));
                     waterTank.drain(actualWater, IFluidHandler.FluidAction.EXECUTE);
                     // Active evaporative cooling draws heat strongly out of the core!
-                    float cool = actualWater * (superheated ? 1.45f : 0.95f);
+                    float cool = actualWater * (superheated ? 1.55f : 1.0f);
                     this.temperature = Math.max(100.0f, this.temperature - cool);
 
                     // Visible rising steam wisps from active boiler pressure relief valve

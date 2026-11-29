@@ -5,6 +5,19 @@ All notable changes to **Fissionworks** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-11-29 — The True HBM RBMK Edition
+
+### Added
+- **Multi-Block Stackable RBMK Columns (1–5 Blocks Tall):** Stack any identical RBMK column up to 5 blocks high — lower segments seamlessly transform into ribbed reactor shafts while the Master Column Head scales neutron yield, steam output, and thermal inertia up to **3.6×**!
+- **Removable HBM Radiation Shield Lids & Lead-Glass Viewing Lids:** Right-click any RBMK column with `RBMK Radiation Shield Lid` (or `Lead Plate`) for 100% upward radiation shielding, or `RBMK Lead-Glass Viewing Lid` (or `Glass`) for 90% shielding with a transparent Cherenkov window (`Shift+RMB` to remove). Active open fuel channels leak gamma/neutron radiation upward!
+- **3 Iconic HBM RBMK Specialized Columns:**
+  - **RBMK Irradiation Outgasser (`rbmk_outgasser`):** Absorbs neighboring RBMK neutron flux to transmute `Lithium-6 → Tritium`, `U-238 → Pu-239`, `Th-232 → U-233`, `Lead → Polonium-210`, and `Graphite → Diamond` (with smart pipe automation + 5th JEI recipe category!)
+  - **RBMK Active Cryo Cooler (`rbmk_cooler`):** Water-fed active heat exchanger stripping extreme heat from itself and adjacent columns for high-flux `HEU / MOX / Pu-239` cores
+  - **RBMK Auto-Governor Control Rod (`rbmk_control_rod_auto`):** Automatically drives its boron rod between `0%` and `100%` to hold a chosen target temperature (`450 / 650 / 850 / 1050°C`) while still honoring Console **AZ-5 SCRAM**
+- **Chernobyl Graphite-Tip AZ-5 Reactivity Spike:** Slamming AZ-5 on a hot (`>750°C`), Xenon-poisoned (`>30%`) fuel channel triggers a dangerous positive reactivity surge before shutdown
+- **HBM Meltdown Crater & Exclusion Zone:** Meltdowns now scatter molten `Corium` slag blocks across the crater, send a towering smoke/lava plume, sound the emergency siren, and irradiate a 3×3 chunk Exclusion Zone
+- **7×7 Full HBM RBMK 3D Hologram Blueprint:** One-click `7x7` button right inside the RBMK Console alongside the `5x5` starter blueprint, with full 9-column heatmap support (`236` EN/RU lang keys)
+
 ## [0.4.0] - 2026-11-29
 
 ### Added

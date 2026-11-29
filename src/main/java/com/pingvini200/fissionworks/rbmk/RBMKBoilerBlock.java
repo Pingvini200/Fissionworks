@@ -44,6 +44,11 @@ public class RBMKBoilerBlock extends RBMKColumnBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (state.getValue(STACKED)) return InteractionResult.PASS;
+        if (state.getValue(LID) > 0 && player.isShiftKeyDown()) {
+            popLid(state, level, pos, player);
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof RBMKBoilerBlockEntity boiler) {
             player.openMenu(boiler, pos);
         }

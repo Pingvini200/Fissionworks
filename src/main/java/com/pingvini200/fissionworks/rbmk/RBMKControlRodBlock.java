@@ -19,16 +19,22 @@ public class RBMKControlRodBlock extends RBMKColumnBlock {
 
     public RBMKControlRodBlock(Properties properties) {
         super(properties, RBMKControlRodBlockEntity::new, ModBlockEntities.RBMK_CONTROL_ROD, "tooltip.fissionworks.rbmk_control_rod");
-        registerDefaultState(stateDefinition.any().setValue(LEVEL, 1));
+        registerDefaultState(stateDefinition.any().setValue(STACKED, false).setValue(LID, 0).setValue(LEVEL, 1));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
         builder.add(LEVEL);
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (state.getValue(STACKED)) return InteractionResult.PASS;
+        if (state.getValue(LID) > 0 && player.isShiftKeyDown()) {
+            popLid(state, level, pos, player);
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof RBMKControlRodBlockEntity ctrl) {
             float delta = player.isShiftKeyDown() ? 0.10f : -0.10f;
             float next = Math.round((ctrl.getTargetInsertion() + delta) * 10.0f) / 10.0f;
