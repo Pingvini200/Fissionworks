@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "fissionworks:item/reactor_wrench"
+                 },
+    "parent":  "minecraft:item/generated"
+}

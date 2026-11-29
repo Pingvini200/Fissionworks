@@ -1,0 +1,19 @@
+{
+    "ingredients":  [
+                        {
+                            "item":  "minecraft:sugar"
+                        },
+                        {
+                            "item":  "minecraft:kelp"
+                        },
+                        {
+                            "item":  "fissionworks:fluorite_gem"
+                        }
+                    ],
+    "category":  "misc",
+    "result":  {
+                   "id":  "fissionworks:iodine_pills",
+                   "count":  4
+               },
+    "type":  "minecraft:crafting_shapeless"
+}

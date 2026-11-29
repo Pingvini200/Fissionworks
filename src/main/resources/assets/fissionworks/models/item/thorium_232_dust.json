@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "fissionworks:item/thorium_232_dust"
+                 },
+    "parent":  "minecraft:item/generated"
+}

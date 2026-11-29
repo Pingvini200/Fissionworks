@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "C":  {
+                          "item":  "minecraft:crafting_table"
+                      },
+                "L":  {
+                          "item":  "fissionworks:lead_plate"
+                      },
+                "T":  {
+                          "item":  "fissionworks:empty_fuel_rod"
+                      },
+                "P":  {
+                          "item":  "minecraft:piston"
+                      },
+                "Z":  {
+                          "item":  "fissionworks:zircaloy_plate"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "ZCZ",
+                    "PTP",
+                    "ZLZ"
+                ],
+    "result":  {
+                   "id":  "fissionworks:fuel_assembler",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

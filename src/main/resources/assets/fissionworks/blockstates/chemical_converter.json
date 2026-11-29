@@ -1,0 +1,19 @@
+{
+    "variants":  {
+                     "facing=north":  {
+                                          "model":  "fissionworks:block/chemical_converter"
+                                      },
+                     "facing=south":  {
+                                          "model":  "fissionworks:block/chemical_converter",
+                                          "y":  180
+                                      },
+                     "facing=east":  {
+                                         "model":  "fissionworks:block/chemical_converter",
+                                         "y":  90
+                                     },
+                     "facing=west":  {
+                                         "model":  "fissionworks:block/chemical_converter",
+                                         "y":  270
+                                     }
+                 }
+}

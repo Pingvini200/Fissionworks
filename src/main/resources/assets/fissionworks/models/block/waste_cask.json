@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "fissionworks:block/waste_cask"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

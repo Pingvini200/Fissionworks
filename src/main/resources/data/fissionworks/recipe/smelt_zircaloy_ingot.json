@@ -1,0 +1,13 @@
+{
+    "cookingtime":  200,
+    "experience":  0.7,
+    "ingredient":  {
+                       "item":  "fissionworks:raw_zircon"
+                   },
+    "type":  "minecraft:smelting",
+    "category":  "misc",
+    "result":  {
+                   "id":  "fissionworks:zircaloy_ingot",
+                   "count":  1
+               }
+}

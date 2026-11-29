@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "fissionworks:item/radiation_dosimeter"
+                 },
+    "parent":  "minecraft:item/generated"
+}

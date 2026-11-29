@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "fissionworks:item/americium_241_dust"
+                 },
+    "parent":  "minecraft:item/generated"
+}

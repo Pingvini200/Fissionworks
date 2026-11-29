@@ -1,0 +1,13 @@
+{
+    "cookingtime":  200,
+    "experience":  0.7,
+    "ingredient":  {
+                       "item":  "fissionworks:raw_lead"
+                   },
+    "type":  "minecraft:smelting",
+    "category":  "misc",
+    "result":  {
+                   "id":  "fissionworks:lead_ingot",
+                   "count":  1
+               }
+}

@@ -1,0 +1,16 @@
+{
+    "ingredients":  [
+                        {
+                            "item":  "fissionworks:thorium_232_dust"
+                        },
+                        {
+                            "item":  "fissionworks:thorium_232_dust"
+                        }
+                    ],
+    "category":  "misc",
+    "result":  {
+                   "id":  "fissionworks:th_232_pellet",
+                   "count":  2
+               },
+    "type":  "minecraft:crafting_shapeless"
+}

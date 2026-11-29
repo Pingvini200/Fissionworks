@@ -1,0 +1,7 @@
+{
+    "replace":  false,
+    "values":  [
+                   "fissionworks:hp_steam",
+                   "fissionworks:superheated_steam"
+               ]
+}

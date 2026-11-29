@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "fissionworks:block/decontaminator"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

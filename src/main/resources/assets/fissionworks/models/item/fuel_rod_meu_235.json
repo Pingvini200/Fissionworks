@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "fissionworks:item/fuel_rod_meu_235"
+                 },
+    "parent":  "minecraft:item/generated"
+}

@@ -1,0 +1,19 @@
+{
+    "ingredients":  [
+                        {
+                            "item":  "minecraft:glass_bottle"
+                        },
+                        {
+                            "item":  "minecraft:golden_apple"
+                        },
+                        {
+                            "item":  "fissionworks:fluorite_gem"
+                        }
+                    ],
+    "category":  "misc",
+    "result":  {
+                   "id":  "fissionworks:radaway",
+                   "count":  2
+               },
+    "type":  "minecraft:crafting_shapeless"
+}

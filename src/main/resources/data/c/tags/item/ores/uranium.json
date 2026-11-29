@@ -1,0 +1,7 @@
+{
+    "replace":  false,
+    "values":  [
+                   "fissionworks:uraninite_ore",
+                   "fissionworks:deepslate_uraninite_ore"
+               ]
+}

@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "fissionworks:item/raw_uraninite"
+                 },
+    "parent":  "minecraft:item/generated"
+}

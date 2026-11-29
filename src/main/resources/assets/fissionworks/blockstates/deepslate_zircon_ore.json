@@ -1,0 +1,7 @@
+{
+    "variants":  {
+                     "":  {
+                              "model":  "fissionworks:block/deepslate_zircon_ore"
+                          }
+                 }
+}

@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "fissionworks:block/nuclear_graphite_block"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "fissionworks:block/deepslate_uraninite_ore"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

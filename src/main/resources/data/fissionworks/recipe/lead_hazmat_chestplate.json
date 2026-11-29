@@ -1,0 +1,21 @@
+{
+    "key":  {
+                "H":  {
+                          "item":  "fissionworks:hazmat_chestplate"
+                      },
+                "L":  {
+                          "item":  "fissionworks:lead_plate"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "L L",
+                    "LHL",
+                    "LLL"
+                ],
+    "result":  {
+                   "id":  "fissionworks:lead_hazmat_chestplate",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "fissionworks:item/spent_fuel_rod_mox"
+                 },
+    "parent":  "minecraft:item/generated"
+}

@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "fissionworks:block/steam_turbine"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

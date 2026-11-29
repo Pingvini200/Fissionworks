@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "fissionworks:block/chemical_converter"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

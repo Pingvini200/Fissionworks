@@ -1,0 +1,18 @@
+{
+    "key":  {
+                "X":  {
+                          "item":  "fissionworks:lead_ingot"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "XXX",
+                    "XXX",
+                    "XXX"
+                ],
+    "result":  {
+                   "id":  "fissionworks:lead_block",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

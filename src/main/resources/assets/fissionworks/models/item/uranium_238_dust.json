@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "fissionworks:item/uranium_238_dust"
+                 },
+    "parent":  "minecraft:item/generated"
+}

@@ -1,0 +1,7 @@
+{
+    "replace":  false,
+    "values":  [
+                   "fissionworks:fluorite_ore",
+                   "fissionworks:deepslate_fluorite_ore"
+               ]
+}

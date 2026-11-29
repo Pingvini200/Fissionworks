@@ -1,0 +1,21 @@
+{
+    "key":  {
+                "G":  {
+                          "item":  "fissionworks:nuclear_graphite_ingot"
+                      },
+                "L":  {
+                          "item":  "fissionworks:lead_plate"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "LGL",
+                    "GGG",
+                    "LGL"
+                ],
+    "result":  {
+                   "id":  "fissionworks:rbmk_moderator",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

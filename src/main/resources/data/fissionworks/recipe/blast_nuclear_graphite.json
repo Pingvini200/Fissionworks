@@ -1,0 +1,13 @@
+{
+    "cookingtime":  100,
+    "experience":  0.7,
+    "ingredient":  {
+                       "item":  "minecraft:coal_block"
+                   },
+    "type":  "minecraft:blasting",
+    "category":  "misc",
+    "result":  {
+                   "id":  "fissionworks:nuclear_graphite_ingot",
+                   "count":  1
+               }
+}

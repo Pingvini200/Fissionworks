@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "fissionworks:block/rbmk_console"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

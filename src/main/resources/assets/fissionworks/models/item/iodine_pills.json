@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "fissionworks:item/iodine_pills"
+                 },
+    "parent":  "minecraft:item/generated"
+}

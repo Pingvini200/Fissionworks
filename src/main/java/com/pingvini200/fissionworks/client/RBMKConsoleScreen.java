@@ -1,0 +1,138 @@
+package com.pingvini200.fissionworks.client;
+
+import com.pingvini200.fissionworks.menu.RBMKConsoleMenu;
+import com.pingvini200.fissionworks.network.ModNetworking;
+import com.pingvini200.fissionworks.rbmk.RBMKConsoleBlockEntity;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Inventory;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+/**
+ * Interactive HBM-style RBMK Control Room Console:
+ * 7x7 live heatmap grid + telemetry + batch control rod buttons + red AZ-5 SCRAM button!
+ */
+public class RBMKConsoleScreen extends AbstractContainerScreen<RBMKConsoleMenu> {
+    public RBMKConsoleScreen(RBMKConsoleMenu menu, Inventory inv, Component title) {
+        super(menu, inv, title);
+        this.imageWidth = 248;
+        this.imageHeight = 192;
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        int rx = leftPos + 152;
+        int ry = topPos + 76;
+
+        addRenderableWidget(Button.builder(Component.translatable("gui.fissionworks.console.withdraw"),
+                        b -> sendAction(1))
+                .bounds(rx, ry, 86, 18).build());
+
+        addRenderableWidget(Button.builder(Component.translatable("gui.fissionworks.console.insert"),
+                        b -> sendAction(2))
+                .bounds(rx, ry + 22, 86, 18).build());
+
+        addRenderableWidget(Button.builder(Component.translatable("gui.fissionworks.console.full_open"),
+                        b -> sendAction(3))
+                .bounds(rx, ry + 44, 86, 18).build());
+
+        addRenderableWidget(Button.builder(Component.translatable("gui.fissionworks.console.az5"),
+                        b -> sendAction(0))
+                .bounds(rx, ry + 72, 86, 24).build());
+    }
+
+    private void sendAction(int action) {
+        PacketDistributor.sendToServer(new ModNetworking.RBMKConsoleActionPayload(menu.getConsolePos(), action));
+    }
+
+    @Override
+    protected void renderBg(GuiGraphics gg, float partialTick, int mouseX, int mouseY) {
+        // Steel control panel frame
+        gg.fill(leftPos - 2, topPos - 2, leftPos + imageWidth + 2, topPos + imageHeight + 2, 0xFF334155);
+        gg.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xFF0F172A);
+        // Hazard top stripe
+        gg.fill(leftPos, topPos, leftPos + imageWidth, topPos + 18, 0xFF1E293B);
+        gg.fill(leftPos, topPos + 18, leftPos + imageWidth, topPos + 20, 0xFFF59E0B);
+
+        // 7x7 RBMK Core Heatmap
+        int gridX = leftPos + 10;
+        int gridY = topPos + 28;
+        int cellSize = 18;
+        var data = menu.getData();
+
+        for (int i = 0; i < RBMKConsoleBlockEntity.CELLS; i++) {
+            int col = i % RBMKConsoleBlockEntity.GRID_SIZE;
+            int row = i / RBMKConsoleBlockEntity.GRID_SIZE;
+            int cx = gridX + col * (cellSize + 1);
+            int cy = gridY + row * (cellSize + 1);
+
+            int type = data.get(i);
+            int temp = data.get(RBMKConsoleBlockEntity.CELLS + i);
+
+            int bg = cellColor(type, temp);
+            gg.fill(cx, cy, cx + cellSize, cy + cellSize, bg);
+            gg.fill(cx, cy, cx + cellSize, cy + 1, 0x55FFFFFF);
+
+            String label = switch (type) {
+                case 1 -> "F";
+                case 2 -> "M";
+                case 3 -> "C";
+                case 4 -> "R";
+                case 5 -> "B";
+                case 6 -> "A";
+                default -> ".";
+            };
+            int txtColor = type == 0 ? 0xFF475569 : 0xFFFFFFFF;
+            gg.drawCenteredString(this.font, label, cx + cellSize / 2, cy + 5, txtColor);
+        }
+
+        // Right-hand telemetry box
+        int tx = leftPos + 150;
+        int ty = topPos + 26;
+        gg.fill(tx, ty, leftPos + imageWidth - 8, ty + 46, 0xFF1E293B);
+        int maxT = data.get(98);
+        float flux = data.get(99) / 10.0f;
+        int rods = data.get(100);
+        int fuels = data.get(101);
+
+        int tCol = maxT > 1100 ? 0xFFEF4444 : (maxT > 600 ? 0xFFF59E0B : 0xFF38BDF8);
+        gg.drawString(this.font, "MAX: " + maxT + "°C", tx + 4, ty + 4, tCol, false);
+        gg.drawString(this.font, String.format("FLUX: %.1f", flux), tx + 4, ty + 14, 0xFF22D3EE, false);
+        gg.drawString(this.font, "RODS: " + rods + "%", tx + 4, ty + 24, 0xFFFACC15, false);
+        gg.drawString(this.font, "FUEL: " + fuels, tx + 4, ty + 34, 0xFF4ADE80, false);
+
+        // Red highlight behind AZ-5 button
+        gg.fill(leftPos + 150, topPos + 146, leftPos + 240, topPos + 174, 0xFF991B1B);
+    }
+
+    private int cellColor(int type, int temp) {
+        if (type == 0) return 0xFF111827;
+        float heat = Mth.clamp((temp - 20.0f) / 1400.0f, 0.0f, 1.0f);
+        if (heat > 0.72f) return 0xFFDC2626; // Critical red
+        if (heat > 0.42f) return 0xFFD97706; // Hot amber
+        return switch (type) {
+            case 1 -> 0xFF0284C7; // Fuel (Cherenkov blue)
+            case 2 -> 0xFF334155; // Graphite Moderator
+            case 3 -> 0xFFB45309; // Control Rod
+            case 4 -> 0xFF6366F1; // Reflector
+            case 5 -> 0xFF0D9488; // Boiler
+            case 6 -> 0xFF4B5563; // Absorber
+            default -> 0xFF1F2937;
+        };
+    }
+
+    @Override
+    protected void renderLabels(GuiGraphics gg, int mouseX, int mouseY) {
+        gg.drawString(this.font, this.title, 8, 5, 0xFFF8FAFC, true);
+    }
+
+    @Override
+    public void render(GuiGraphics gg, int mouseX, int mouseY, float partialTick) {
+        super.render(gg, mouseX, mouseY, partialTick);
+        renderTooltip(gg, mouseX, mouseY);
+    }
+}

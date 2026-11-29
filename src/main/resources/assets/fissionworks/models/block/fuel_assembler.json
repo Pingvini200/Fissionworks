@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "fissionworks:block/fuel_assembler"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

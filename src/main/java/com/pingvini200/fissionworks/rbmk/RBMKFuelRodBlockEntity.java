@@ -1,0 +1,232 @@
+package com.pingvini200.fissionworks.rbmk;
+
+import com.pingvini200.fissionworks.config.FissionworksConfig;
+import com.pingvini200.fissionworks.item.FuelRodItem;
+import com.pingvini200.fissionworks.item.FuelType;
+import com.pingvini200.fissionworks.menu.RBMKFuelRodMenu;
+import com.pingvini200.fissionworks.registry.ModBlockEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * RBMK Fuel Channel: houses a single Nuclear Fuel Rod, simulates HBM-style directional neutron
+ * flux propagation (fast vs thermal), Xenon-135 poisoning, fuel depletion, and high-temp meltdowns.
+ */
+public class RBMKFuelRodBlockEntity extends RBMKColumnBlockEntity implements MenuProvider {
+    public static final int FLUX_RANGE = 4;
+
+    private final ItemStackHandler inventory = new ItemStackHandler(1) {
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return stack.getItem() instanceof FuelRodItem;
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return 1;
+        }
+
+        @Override
+        protected void onContentsChanged(int slot) {
+            setChanged();
+        }
+    };
+
+    private float lastEmittedFlux = 0.0f;
+    private float xenonLevel = 0.0f;
+
+    public final ContainerData dataAccess = new ContainerData() {
+        @Override
+        public int get(int index) {
+            return switch (index) {
+                case 0 -> Math.round(temperature * 10.0f);
+                case 1 -> Math.round(lastEmittedFlux * 10.0f);
+                case 2 -> Math.round(xenonLevel * 10.0f);
+                case 3 -> {
+                    ItemStack rod = inventory.getStackInSlot(0);
+                    yield rod.getItem() instanceof FuelRodItem ? Math.round((1.0f - FuelRodItem.getDepletion(rod)) * 1000.0f) : 0;
+                }
+                default -> 0;
+            };
+        }
+
+        @Override
+        public void set(int index, int value) {}
+
+        @Override
+        public int getCount() {
+            return 4;
+        }
+    };
+
+    public RBMKFuelRodBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.RBMK_FUEL_ROD.get(), pos, state);
+    }
+
+    @Override
+    public String getColumnTag() {
+        return "FUEL";
+    }
+
+    @Override
+    public int getColumnTypeId() {
+        return 1;
+    }
+
+    public ItemStackHandler getInventory() {
+        return inventory;
+    }
+
+    public float getLastEmittedFlux() {
+        return lastEmittedFlux;
+    }
+
+    public float getXenonLevel() {
+        return xenonLevel;
+    }
+
+    @Override
+    protected float getMeltdownTemperature() {
+        ItemStack stack = inventory.getStackInSlot(0);
+        if (stack.getItem() instanceof FuelRodItem rod) {
+            return rod.getFuelType().meltingPoint;
+        }
+        return MELTDOWN_TEMP;
+    }
+
+    @Override
+    protected void tickColumn(ServerLevel level) {
+        ItemStack stack = inventory.getStackInSlot(0);
+        if (!(stack.getItem() instanceof FuelRodItem rodItem)) {
+            this.lastEmittedFlux = 0.0f;
+            this.xenonLevel = Math.max(0.0f, this.xenonLevel - 0.05f);
+            return;
+        }
+
+        FuelType fuel = rodItem.getFuelType();
+        float depletion = FuelRodItem.getDepletion(stack);
+        float xenon = FuelRodItem.getXenon(stack);
+
+        // Reactivity calculation: thermal neutrons are far more effective than fast neutrons!
+        float incomingEffective = this.lastThermalFlux * fuel.thermalSensitivity + this.lastFastFlux * 0.40f;
+        float baseFlux = fuel.selfFlux + incomingEffective;
+
+        // Positive void / high-temperature reactivity feedback for MOX / HEU / Pu-239
+        float tempMultiplier = 1.0f;
+        if (fuel.highTempBoost && this.temperature > 650.0f) {
+            tempMultiplier += Math.min(1.5f, (this.temperature - 650.0f) / 600.0f);
+        }
+
+        // Xenon-135 neutron poisoning attenuates fission reactivity
+        float xenonFactor = Math.max(0.15f, 1.0f - (xenon / 130.0f));
+        float reactivity = Math.min(180.0f, baseFlux * tempMultiplier * xenonFactor);
+
+        // Update Xenon-135 (produced by fission, burned off by high neutron flux)
+        float xeGen = (reactivity * 0.008f) * fuel.xenonRate;
+        float xeBurn = (reactivity * reactivity) * 0.00018f + 0.015f;
+        xenon = Math.max(0.0f, Math.min(100.0f, xenon + xeGen - xeBurn));
+        this.xenonLevel = xenon;
+        FuelRodItem.setXenon(stack, xenon);
+
+        // Emit fast neutrons in 4 cardinal directions
+        float emitted = (fuel.fluxYield * 0.15f) + (reactivity * 0.65f);
+        this.lastEmittedFlux = emitted;
+        emitNeutronRays(level, emitted * 0.25f);
+
+        // Heat generation proportional to reactivity
+        float heatMult = FissionworksConfig.RBMK_HEAT_MULTIPLIER.get().floatValue();
+        float heatGain = reactivity * fuel.heatPerFlux * 0.42f * heatMult;
+        addHeat(heatGain);
+
+        // Deplete fuel rod proportionally to reactivity
+        float step = Math.max(0.5f, reactivity * 0.12f) / fuel.lifetimeTicks;
+        float nextDepletion = depletion + step;
+        if (nextDepletion >= 1.0f) {
+            inventory.setStackInSlot(0, new ItemStack(fuel.getSpentItem()));
+        } else {
+            FuelRodItem.setDepletion(stack, nextDepletion);
+        }
+    }
+
+    private void emitNeutronRays(ServerLevel level, float rayFlux) {
+        if (rayFlux <= 0.01f) return;
+        for (Direction dir : HORIZONTAL) {
+            float fast = rayFlux;
+            float thermal = 0.0f;
+            for (int dist = 1; dist <= FLUX_RANGE; dist++) {
+                BlockPos targetPos = worldPosition.relative(dir, dist);
+                BlockEntity be = level.getBlockEntity(targetPos);
+                if (!(be instanceof RBMKColumnBlockEntity col)) {
+                    break; // Neutrons escape into air/walls
+                }
+
+                if (col instanceof RBMKAbsorberBlockEntity) {
+                    // Boron absorber terminates neutron beam
+                    break;
+                } else if (col instanceof RBMKControlRodBlockEntity ctrl) {
+                    float pass = 1.0f - ctrl.getInsertion();
+                    fast *= pass;
+                    thermal *= pass;
+                    if (fast + thermal < 0.05f) break;
+                } else if (col instanceof RBMKModeratorBlockEntity) {
+                    // Graphite thermalizes 75% of fast neutrons into thermal neutrons!
+                    float converted = fast * 0.75f;
+                    fast -= converted;
+                    thermal += converted;
+                } else if (col instanceof RBMKReflectorBlockEntity) {
+                    // Reflect 65% of remaining flux back into originating fuel rod
+                    this.receiveNeutrons(fast * 0.65f, thermal * 0.65f);
+                    break;
+                } else if (col instanceof RBMKFuelRodBlockEntity otherFuel) {
+                    otherFuel.receiveNeutrons(fast, thermal);
+                    // Partial attenuation as neutrons pass through fuel rod
+                    fast *= 0.45f;
+                    thermal *= 0.25f;
+                }
+            }
+        }
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("Inv", inventory.serializeNBT(registries));
+        tag.putFloat("Emit", lastEmittedFlux);
+        tag.putFloat("Xe", xenonLevel);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (tag.contains("Inv")) {
+            inventory.deserializeNBT(registries, tag.getCompound("Inv"));
+        }
+        lastEmittedFlux = tag.getFloat("Emit");
+        xenonLevel = tag.getFloat("Xe");
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return Component.translatable("block.fissionworks.rbmk_fuel_rod");
+    }
+
+    @Nullable
+    @Override
+    public AbstractContainerMenu createMenu(int containerId, Inventory playerInv, Player player) {
+        return new RBMKFuelRodMenu(containerId, playerInv, this, this.dataAccess);
+    }
+}

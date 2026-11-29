@@ -1,0 +1,21 @@
+{
+    "key":  {
+                "H":  {
+                          "item":  "fissionworks:hazmat_leggings"
+                      },
+                "L":  {
+                          "item":  "fissionworks:lead_plate"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "LLL",
+                    "LHL",
+                    "L L"
+                ],
+    "result":  {
+                   "id":  "fissionworks:lead_hazmat_leggings",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

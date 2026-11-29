@@ -1,0 +1,27 @@
+{
+    "key":  {
+                "L":  {
+                          "item":  "fissionworks:lead_plate"
+                      },
+                "R":  {
+                          "item":  "minecraft:redstone_block"
+                      },
+                "F":  {
+                          "item":  "fissionworks:fluorite_gem"
+                      },
+                "B":  {
+                          "item":  "minecraft:beacon"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "LFL",
+                    "FBF",
+                    "LRL"
+                ],
+    "result":  {
+                   "id":  "fissionworks:decontaminator",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

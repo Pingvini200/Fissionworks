@@ -1,0 +1,7 @@
+{
+    "textures":  {
+                     "end":  "fissionworks:block/rbmk_absorber_top",
+                     "side":  "fissionworks:block/rbmk_side"
+                 },
+    "parent":  "minecraft:block/cube_column"
+}

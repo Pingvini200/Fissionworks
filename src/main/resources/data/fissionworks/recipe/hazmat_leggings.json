@@ -1,0 +1,21 @@
+{
+    "key":  {
+                "L":  {
+                          "item":  "minecraft:leather"
+                      },
+                "Y":  {
+                          "item":  "minecraft:yellow_wool"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "YYY",
+                    "Y Y",
+                    "L L"
+                ],
+    "result":  {
+                   "id":  "fissionworks:hazmat_leggings",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

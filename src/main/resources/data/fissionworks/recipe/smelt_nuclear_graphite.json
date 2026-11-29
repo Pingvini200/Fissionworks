@@ -1,0 +1,13 @@
+{
+    "cookingtime":  200,
+    "experience":  0.7,
+    "ingredient":  {
+                       "item":  "minecraft:coal_block"
+                   },
+    "type":  "minecraft:smelting",
+    "category":  "misc",
+    "result":  {
+                   "id":  "fissionworks:nuclear_graphite_ingot",
+                   "count":  1
+               }
+}

@@ -1,0 +1,13 @@
+{
+    "step":  "underground_ores",
+    "features":  [
+                     "fissionworks:ore_uraninite",
+                     "fissionworks:ore_thorium",
+                     "fissionworks:ore_fluorite",
+                     "fissionworks:ore_zircon",
+                     "fissionworks:ore_lead",
+                     "fissionworks:ore_boron"
+                 ],
+    "type":  "neoforge:add_features",
+    "biomes":  "#minecraft:is_overworld"
+}

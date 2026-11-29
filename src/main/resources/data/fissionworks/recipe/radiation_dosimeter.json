@@ -1,0 +1,24 @@
+{
+    "key":  {
+                "G":  {
+                          "item":  "minecraft:gold_ingot"
+                      },
+                "L":  {
+                          "item":  "fissionworks:lead_plate"
+                      },
+                "R":  {
+                          "item":  "minecraft:redstone"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    " L ",
+                    "RGR",
+                    " L "
+                ],
+    "result":  {
+                   "id":  "fissionworks:radiation_dosimeter",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

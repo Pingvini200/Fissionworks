@@ -1,0 +1,27 @@
+{
+    "key":  {
+                "G":  {
+                          "item":  "minecraft:glass_pane"
+                      },
+                "L":  {
+                          "item":  "fissionworks:lead_plate"
+                      },
+                "R":  {
+                          "item":  "minecraft:redstone"
+                      },
+                "I":  {
+                          "item":  "minecraft:iron_ingot"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "IRI",
+                    "IGI",
+                    "ILI"
+                ],
+    "result":  {
+                   "id":  "fissionworks:geiger_counter",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

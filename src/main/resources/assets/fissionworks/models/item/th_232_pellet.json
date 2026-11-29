@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "fissionworks:item/th_232_pellet"
+                 },
+    "parent":  "minecraft:item/generated"
+}

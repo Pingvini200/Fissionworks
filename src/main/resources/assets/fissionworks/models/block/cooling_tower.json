@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "fissionworks:block/cooling_tower"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

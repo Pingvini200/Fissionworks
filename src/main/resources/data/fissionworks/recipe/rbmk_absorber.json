@@ -1,0 +1,21 @@
+{
+    "key":  {
+                "B":  {
+                          "item":  "fissionworks:boron_ingot"
+                      },
+                "L":  {
+                          "item":  "fissionworks:lead_plate"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "LBL",
+                    "BBB",
+                    "LBL"
+                ],
+    "result":  {
+                   "id":  "fissionworks:rbmk_absorber",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

@@ -1,0 +1,21 @@
+{
+    "key":  {
+                "W":  {
+                          "item":  "minecraft:water_bucket"
+                      },
+                "C":  {
+                          "item":  "fissionworks:radiation_shield_concrete"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "C C",
+                    "CWC",
+                    "CCC"
+                ],
+    "result":  {
+                   "id":  "fissionworks:cooling_tower",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

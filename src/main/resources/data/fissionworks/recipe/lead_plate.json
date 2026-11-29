@@ -1,0 +1,17 @@
+{
+    "key":  {
+                "L":  {
+                          "tag":  "c:ingots/lead"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "LL",
+                    "LL"
+                ],
+    "result":  {
+                   "id":  "fissionworks:lead_plate",
+                   "count":  2
+               },
+    "type":  "minecraft:crafting_shaped"
+}

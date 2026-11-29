@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "fissionworks:block/gas_centrifuge"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

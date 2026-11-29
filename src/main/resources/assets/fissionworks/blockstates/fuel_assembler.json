@@ -1,0 +1,19 @@
+{
+    "variants":  {
+                     "facing=north":  {
+                                          "model":  "fissionworks:block/fuel_assembler"
+                                      },
+                     "facing=south":  {
+                                          "model":  "fissionworks:block/fuel_assembler",
+                                          "y":  180
+                                      },
+                     "facing=east":  {
+                                         "model":  "fissionworks:block/fuel_assembler",
+                                         "y":  90
+                                     },
+                     "facing=west":  {
+                                         "model":  "fissionworks:block/fuel_assembler",
+                                         "y":  270
+                                     }
+                 }
+}

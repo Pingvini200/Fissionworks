@@ -1,0 +1,17 @@
+{
+    "key":  {
+                "Z":  {
+                          "item":  "fissionworks:zircaloy_ingot"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "ZZ",
+                    "ZZ"
+                ],
+    "result":  {
+                   "id":  "fissionworks:zircaloy_plate",
+                   "count":  2
+               },
+    "type":  "minecraft:crafting_shaped"
+}

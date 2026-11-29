@@ -1,0 +1,24 @@
+{
+    "key":  {
+                "C":  {
+                          "item":  "minecraft:gravel"
+                      },
+                "L":  {
+                          "tag":  "c:ingots/lead"
+                      },
+                "S":  {
+                          "item":  "minecraft:stone"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "SLS",
+                    "LCL",
+                    "SLS"
+                ],
+    "result":  {
+                   "id":  "fissionworks:radiation_shield_concrete",
+                   "count":  4
+               },
+    "type":  "minecraft:crafting_shaped"
+}

@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "fissionworks:block/lead_crate"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

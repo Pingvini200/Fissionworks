@@ -1,0 +1,7 @@
+{
+    "replace":  false,
+    "values":  [
+                   "fissionworks:boron_ore",
+                   "fissionworks:deepslate_boron_ore"
+               ]
+}

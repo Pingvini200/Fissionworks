@@ -96,7 +96,7 @@ Compiled `.jar` output will be generated in `build/libs/`.
 ## 🗺️ Roadmap
 
 - [x] Repository setup, architecture & CI workflow
-- [ ] **v0.1.0:** Core ores/isotopes, modular RBMK reactor + AZ-5 Console, UF6/Centrifuge/PUREX fuel cycle, Steam Turbine & Cooling Tower, Chunk/Item Radiation + Geiger/Hazmat, EN + RU localization
+- [x] **v0.1.0:** Core ores/isotopes, modular RBMK reactor + AZ-5 Console, UF6/Centrifuge/PUREX fuel cycle, Steam Turbine & Cooling Tower, Chunk/Item Radiation + Geiger/Hazmat, EN + RU localization
 - [ ] **v0.2.0:** JEI / EMI custom recipe categories, Patchouli/GuideME engineering manual, advanced RBMK meltdowns & custom 3D models
 - [ ] **v0.3.0:** Tokamak Fusion Reactor (D-T / He-3) & dedicated GregTech CEu multiblock hatches
 

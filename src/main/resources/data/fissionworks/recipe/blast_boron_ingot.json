@@ -1,0 +1,13 @@
+{
+    "cookingtime":  100,
+    "experience":  0.7,
+    "ingredient":  {
+                       "item":  "fissionworks:raw_boron"
+                   },
+    "type":  "minecraft:blasting",
+    "category":  "misc",
+    "result":  {
+                   "id":  "fissionworks:boron_ingot",
+                   "count":  1
+               }
+}

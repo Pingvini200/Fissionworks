@@ -1,0 +1,19 @@
+{
+    "variants":  {
+                     "facing=north":  {
+                                          "model":  "fissionworks:block/steam_turbine"
+                                      },
+                     "facing=south":  {
+                                          "model":  "fissionworks:block/steam_turbine",
+                                          "y":  180
+                                      },
+                     "facing=east":  {
+                                         "model":  "fissionworks:block/steam_turbine",
+                                         "y":  90
+                                     },
+                     "facing=west":  {
+                                         "model":  "fissionworks:block/steam_turbine",
+                                         "y":  270
+                                     }
+                 }
+}

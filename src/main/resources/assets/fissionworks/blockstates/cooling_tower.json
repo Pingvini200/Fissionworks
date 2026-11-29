@@ -1,0 +1,19 @@
+{
+    "variants":  {
+                     "facing=north":  {
+                                          "model":  "fissionworks:block/cooling_tower"
+                                      },
+                     "facing=south":  {
+                                          "model":  "fissionworks:block/cooling_tower",
+                                          "y":  180
+                                      },
+                     "facing=east":  {
+                                         "model":  "fissionworks:block/cooling_tower",
+                                         "y":  90
+                                     },
+                     "facing=west":  {
+                                         "model":  "fissionworks:block/cooling_tower",
+                                         "y":  270
+                                     }
+                 }
+}
